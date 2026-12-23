@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Church Fathers Study Index</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%239e3d22%22/%3E%3Cg fill=%22none%22 stroke=%22%23fbf6ee%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 16c5-7 14-7 19 0-5 7-14 7-19 0z%22/%3E%3Cpath d=%22M23 16l5-4.5M23 16l5 4.5%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Passages from the early Christian writers, sorted by the questions that come up in LDS and creedal Christian discussion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Topic index. Title band with the topic in Roman capitals, contents column on the left with a terracotta pill
+   for the open topic, passages as open text: writer in small capitals, the quote in a soft panel, a fish between passages. */
+html{scroll-padding-top:16px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,780px);gap:0 56px;max-width:1180px;margin:0 auto;padding:0 max(3vw,20px)}
+#nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:22px 0 40px;font-size:16px;scrollbar-width:thin;overscroll-behavior:contain}
+#nav h3{margin:18px 12px 4px;font:400 14px/1.3 var(--caps);letter-spacing:.12em;color:var(--acc)}
+#nav h3:first-child{margin-top:6px}
+#nav a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 12px;border-radius:999px;color:var(--ink);text-decoration:none;line-height:1.3}
+#nav a span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#nav a:hover{background:var(--panel)}
+#nav a.on{background:var(--acc);color:var(--accink)}
+#nav a.on span{color:color-mix(in srgb,var(--accink) 80%,transparent)}
+#nav .sep{border-top:1px solid var(--rule);margin:18px 12px 10px}
+main{padding:22px 0 70px}
+.mob{display:none}
+.fig{position:relative;height:180px;margin:0 0 6px;border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig circle{cursor:pointer}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px var(--serif);fill:var(--ink)}
+svg .tk{fill:var(--mut);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+#q,#ftog{order:1}#rel{order:2}#sort{order:3}.bar::before{content:"";order:4;flex-basis:100%;height:0;margin:-5px 0}#wsel{order:5;max-width:200px}#era{order:6}.bar .chk{order:7}
+.bar input[type=search]{flex:1 1 200px;height:42px;border:1px solid var(--rule);border-radius:999px;padding:0 16px;background:var(--bg);font-size:15px}
+.bar input[type=search]::placeholder{color:var(--mut)}
+.bar select,.mob select{height:42px;border:1px solid var(--rule);border-radius:999px;background:var(--bg) var(--chev) no-repeat right 14px center;padding:0 34px 0 16px;max-width:100%;font-size:15px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--bg)}
+.seg button{height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:15px;white-space:nowrap}
+.seg button:hover{background:var(--panel)}
+.seg button.on{background:var(--acc);color:var(--accink)}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:42px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.ftog{display:none}
+.count{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--mut);font-size:15px}
+.count:empty{display:none}
+.card{padding:30px 0 0}
+.card::after{content:"";display:block;width:36px;height:18px;margin:28px auto 0;background:var(--fish) center/contain no-repeat}
+.card.pin{border:1px solid var(--rule);border-radius:6px;padding:22px 24px 20px;margin-top:22px;box-shadow:0 1px 0 var(--rule)}
+.card.pin::after{display:none}
+#pin:not(:empty)+#list>.card:first-child{padding-top:34px}
+.pinlbl{margin:0 0 8px;font:400 14px/1.2 var(--caps);letter-spacing:.14em;color:var(--acc)}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.who b{font:400 21px/1.3 var(--caps);letter-spacing:.08em;color:var(--acc)}
+.meta{font-size:15px;line-height:1.45;color:var(--mut)}
+.meta .vol{color:var(--ink2)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}
+.tag{font:400 13px/1.55 var(--caps);letter-spacing:.07em;padding:0 9px;border-radius:999px;border:1px solid var(--rule);color:var(--mut);white-space:nowrap}
+.tag.flag{border-color:var(--oline);color:var(--olive)}
+.tag.key{border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.sum{margin:10px 0 0;font-weight:600;font-size:19px;line-height:1.45}
+blockquote{margin:14px 0 0;padding:18px 22px;background:var(--panel);border-radius:4px;font:italic 400 20px/1.6 var(--serif)}
+.ctx{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px;font-size:15px}
+.acts button,.acts a{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.acts button:hover,.acts a:hover{color:var(--acc)}
+.acts .sv{color:var(--acc);font-weight:600}
+.acts a.rd,.acts .also a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.acts .also{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px;color:var(--mut)}
+.lds{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+.lds b{font-weight:400;color:var(--acc);letter-spacing:.1em}
+.lds b i{font-style:normal;opacity:.25}
+.note{display:block;width:100%;min-height:72px;margin-top:8px;border:1px solid var(--rule);border-radius:6px;background:var(--band);padding:10px 12px;font:16px/1.5 var(--serif);resize:vertical}
+.note::placeholder{color:var(--mut)}
+mark{background:var(--accsoft);color:inherit;border-radius:2px}
+.more{display:flex;margin:4px auto 0}
+.empty{padding:30px 0;color:var(--mut);max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.tools .danger{color:var(--acc)}
+.about{max-width:68ch;padding-top:8px}
+.about h3{font:400 23px/1.25 var(--disp);letter-spacing:.03em;margin:28px 0 6px}
+.about p{margin:0 0 12px}
+.about .tbl{border-collapse:collapse;margin:8px 0;font-size:16px}
+.about .tbl td,.about .tbl th{border-bottom:1px solid var(--rule);padding:6px 16px 6px 0;text-align:left}
+.about .tbl th{font:400 14px var(--caps);letter-spacing:.1em;color:var(--acc)}
+.about .tbl td:not(:first-child),.about .tbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){
+  .wrap{grid-template-columns:210px minmax(0,1fr);gap:0 36px}
+  .ftog{display:inline-flex}
+  .bar::before{display:none}
+  .bar input[type=search]{flex:1 1 0}
+  .bar .opt{display:none}.bar.open .opt{display:inline-flex}.bar.open select.opt{display:block}
+  .bar .seg.opt{width:100%}.bar .seg.opt button{flex:1}
+  .bar.open select.opt{width:100%;max-width:none}
+}
+@media(max-width:760px){
+  .wrap{display:block;padding:0 16px}
+  #nav{display:none}
+  .mob{display:flex;margin:0 0 6px}
+  .mob select{flex:1;height:46px;font-size:16px}
+  main{padding:16px 0 50px}
+  .fig{height:150px}
+  .bar input[type=search]{font-size:16px}
+  .bar .seg.opt button{flex:1 1 auto;padding:0 4px;font-size:14.5px}
+  .card{padding-top:24px}.card::after{margin-top:22px}
+  .card.pin{padding:18px 16px 0;margin:16px -4px 0}
+  .who b{font-size:19px}
+  .sum{font-size:17.5px}
+  blockquote{padding:14px 16px;font-size:18px;line-height:1.58}
+  .ctx{font-size:15.5px}
+  .acts{gap:0 16px}
+  .lds{margin-left:0}
+}
+@media print{.top,.band .kick,#nav,.mob,.fig,.bar,.acts,.more,.tools,footer{display:none!important}.wrap{display:block}.band{background:none}.card{break-inside:avoid}.card::after{display:none}blockquote{background:none;padding:0 0 0 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
+  <nav class="links" aria-label="Site">
+    <a href="#" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="start.html" data-nav="start">Start here</a>
+  </nav>
+  <a href="#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <form class="gs" id="gform" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
+</header>
+<section class="band">
+  <div class="bandin">
+    <div class="bt"><p class="kick" id="tg"></p><h1 id="tt">Loading</h1></div>
+    <p class="bd" id="td"></p>
+  </div>
+</section>
+<div class="wrap">
+  <nav id="nav" aria-label="Topics"></nav>
+  <main>
+    <div class="mob"><select id="tsel" aria-label="Topic"></select></div>
+    <div class="fig" id="fig"><svg id="tl" role="img" aria-label="Timeline of writers in this topic"></svg></div>
+    <div class="bar" id="bar">
+      <input id="q" type="search" placeholder="Filter these passages" aria-label="Filter these passages">
+      <button class="pill ftog" id="ftog" aria-expanded="false" aria-controls="bar">Filters</button>
+      <div class="seg opt" id="rel" role="group" aria-label="Relevance">
+        <button data-r="3" class="on" title="Passages whose quote takes a position on this topic's question">On point</button><button data-r="2" title="Also show passages that bear on it indirectly">Add related</button>
+      </div>
+      <select id="wsel" class="opt" aria-label="Writer"></select>
+      <div class="seg opt" id="era" role="group" aria-label="Collection">
+        <button data-e="all" class="on">All</button><button data-e="anf">Ante-Nicene</button><button data-e="npnf">Post-Nicene</button><button data-e="other">Other books</button>
+      </div>
+      <select id="sort" class="opt" aria-label="Sort"><option value="lds">Most relevant to LDS doctrine</option><option value="date">Oldest first</option><option value="writer">By writer A to Z</option><option value="vol">By volume and page</option></select>
+      <label class="chk opt"><input type="checkbox" id="hide"> Hide flagged</label>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <button class="pill" id="copyall">Copy all with notes</button><button class="pill" id="dl">Download as text</button><button class="pill" id="exp" title="Save your list and notes as a file you can import on another device or browser">Export</button><button class="pill" id="imp">Import</button><input type="file" id="impf" accept=".json,application/json" hidden><button id="clear" class="pill danger">Clear study list</button>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div id="pin"></div>
+    <div id="list"></div>
+    <button class="pill more" id="more" hidden>Show more</button>
+  </main>
+</div>
+<footer class="site"><p>Quotes are copied word for word from the Ante-Nicene Fathers (1885) and the Nicene and Post-Nicene Fathers, Series 1 and 2 (1886 to 1900), the public-domain editions transcribed by the Christian Classics Ethereal Library, and from other public-domain translations (the King James Apocrypha, the Old Testament pseudepigrapha, M. R. James’s Apocryphal New Testament, the Odes of Solomon, Eusebius, Cyril of Alexandria, Ephrem the Syrian, the Didascalia, Bede and more). Each was checked against its text. Pages are the printed pages of those books; a few of the other books have no page numbers. Summaries and context lines are study aids written for this index, not part of the ancient text. <a href="#about">How this index was built</a>.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const GROUPS=[['Method',['EPISTEMOLOGY','ENGAGING-CRITICS']],['God and salvation',['GODHEAD-VS-TRINITY','NATURE-OF-GOD','DEIFICATION','GRACE-AND-WORKS','PREMORTAL-AND-PLAN']],['Church and authority',['PRIESTHOOD-AUTHORITY','PROPHETIC-FALLIBILITY','CHURCH-INSTITUTION','ARE-MORMONS-CHRISTIAN']],['Scripture',['SOLA-SCRIPTURA','BIBLE-INERRANCY']],['Temple and ordinances',['TEMPLE','ORDINANCES']],['Other',['UNSORTED']],['Life and worship',['WORSHIP-AND-PRAYER','INITIATION','FEASTS-AND-FASTS','DAILY-LIFE','FAMILY-AND-SOCIETY','PERSECUTION-AND-MARTYRDOM','DEATH-AND-BURIAL','CHARITY-AND-COMMUNITY']]];
+const DESC={
+'WORSHIP-AND-PRAYER':'How Christians gathered and prayed: the Sunday assembly and its order, readings, hymns, the eucharist as worship, the kiss of peace, prayer times, posture and direction, meeting places.',
+'INITIATION':'The road to baptism: the catechumenate, sponsors, barred trades, fasting and exorcism, renouncing Satan, the rite as experienced, and first communion.',
+'FEASTS-AND-FASTS':'Easter and its date, Pentecost, Lent and the paschal fast, the Wednesday and Friday fasts, vigils, the Lord’s day, martyrs’ anniversaries, the sign of the cross.',
+'DAILY-LIFE':'Food, wine, dress and ornament, work and trades, military service, the games and theatre, money, sexual ethics, abortion and exposure, and how neighbours saw Christians.',
+'FAMILY-AND-SOCIETY':'Marriage customs and mixed marriages, widows and virgins, women in the community, children and their upbringing, slaves and masters, the Christian household.',
+'PERSECUTION-AND-MARTYRDOM':'Arrests, trials and deaths; the rumours and charges against Christians; confessors in prison; flight; the lapsed and how they returned.',
+'DEATH-AND-BURIAL':'How the dead were buried, cemeteries, prayers and offerings for the dead, anniversaries, honour paid to the martyrs’ remains, and mourning customs.',
+'CHARITY-AND-COMMUNITY':'The common fund, care of widows, orphans, the sick, prisoners and strangers, hospitality and letters between churches, and discipline among members.',
+'EPISTEMOLOGY':'How truth is known: faith and reason, the worth of philosophy, the Spirit’s witness and inner light, prayer for knowledge, miracles as evidence, the limits of what we can know of God.',
+'ENGAGING-CRITICS':'How Christians should answer critics, heretics and persecutors: method, tone, when to argue and when to keep silent, answering slander.',
+'GODHEAD-VS-TRINITY':'How Father, Son and Spirit relate: one God or three, persons or beings, one substance or not, the Son begotten or created, equal or subordinate, the creeds, and how prayer and praise were addressed.',
+'NATURE-OF-GOD':'Whether God has a body, form, parts or place, whether he is seen or has passions, how to read scripture that speaks of God like a man, the image of God, and creation from nothing.',
+'DEIFICATION':'Whether humans can become gods or share the divine nature: “ye are gods”, God made man that man might be made god, partaking of the divine nature, and the limits the fathers set on it.',
+'GRACE-AND-WORKS':'How a person is saved: faith and works, grace and free will, merit, repentance, original sin, predestination, the Pelagian debate, salvation outside the church.',
+'PREMORTAL-AND-PLAN':'Pre-existence of souls, why God made us and allowed the fall, free will and evil, degrees of glory, the unbaptized and those who never heard, preaching to the dead, the length of hell, the resurrected body.',
+'PRIESTHOOD-AUTHORITY':'Apostolic succession, who may baptize, ordain or teach, bishops, presbyters and deacons, Rome’s primacy, whether authority can be lost, and the church falling away or being corrupted.',
+'PROPHETIC-FALLIBILITY':'Whether prophecy and revelation continue, how to test prophets, Montanism, and whether bishops, popes, councils or apostles can err.',
+'CHURCH-INSTITUTION':'Tithes, offerings and church funds, care of the poor, support of clergy, discipline and excommunication, and how councils bind.',
+'ARE-MORMONS-CHRISTIAN':'What makes someone a Christian or a heretic: the rule of faith and creeds as boundaries, heresy and schism, those outside the institutional church.',
+'SOLA-SCRIPTURA':'Which books are scripture, scripture and tradition, books outside today’s canon, whether revelation is closed, and how disputes are settled.',
+'BIBLE-INERRANCY':'Claims that scripture was corrupted, altered or lost, textual variants, the Septuagint and the Hebrew, contradictions, literal and allegorical reading.',
+'TEMPLE':'Practices that parallel temple worship: washings and anointings, sacred clothing, new names, rites and teachings kept from outsiders, rites for the dead, marriage beyond death, the veil and the temple.',
+'ORDINANCES':'Baptism (mode, words, necessity, infants, rebaptism), confirmation and laying on of hands, the eucharist, penance, and whether rites given by heretics or unworthy ministers are valid.',
+'UNSORTED':'Questions that fit no other topic: marriage and celibacy, the patriarchs’ wives, lost books, records on plates, beings translated without death, Mary, saints, relics and images.'};
+const NAMES={'WORSHIP-AND-PRAYER':'Worship and prayer','INITIATION':'Becoming a Christian','FEASTS-AND-FASTS':'Feasts and fasts','DAILY-LIFE':'Daily life and morals','FAMILY-AND-SOCIETY':'Family, women and slaves','PERSECUTION-AND-MARTYRDOM':'Persecution and martyrdom','DEATH-AND-BURIAL':'Death and burial','CHARITY-AND-COMMUNITY':'Charity and community','ARE-MORMONS-CHRISTIAN':'Are Mormons Christian','GODHEAD-VS-TRINITY':'Godhead vs Trinity','PREMORTAL-AND-PLAN':'Premortal life and the plan','NATURE-OF-GOD':'Nature of God','GRACE-AND-WORKS':'Grace and works','PRIESTHOOD-AUTHORITY':'Priesthood authority','PROPHETIC-FALLIBILITY':'Prophets and fallibility','CHURCH-INSTITUTION':'Church order and funds','SOLA-SCRIPTURA':'Scripture and canon','BIBLE-INERRANCY':'Bible text and reliability','ENGAGING-CRITICS':'Engaging critics','EPISTEMOLOGY':'How truth is known','DEIFICATION':'Deification','TEMPLE':'Temple','ORDINANCES':'Ordinances','UNSORTED':'Other questions'};
+const nice=t=>NAMES[t]||t;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(n||0).toLocaleString('en-US');
+const volName=v=>{const m=/^anf0?(\d+)$/.exec(v);if(m)return 'ANF '+m[1];const n=/^npnf([12])(\d\d)$/.exec(v);return n?'NPNF '+n[1]+'.'+(+n[2]):(((META&&META.vols)||{})[v]||{}).short||v};
+const volLong=v=>{const m=/^anf0?(\d+)$/.exec(v);if(m)return 'Ante-Nicene Fathers, vol. '+m[1];const n=/^npnf([12])(\d\d)$/.exec(v);if(n)return 'Nicene and Post-Nicene Fathers, series '+n[1]+', vol. '+(+n[2]);const o=((META&&META.vols)||{})[v];return o?o.title+(o.credit?', '+o.credit.replace(/^T/,'t').replace(/^E/,'e'):''):v};
+const pgTxt=r=>{if(!r.pg)return '';const m=isOther(r.v)&&/^(\w+)b$/.exec(r.pg);return m?', vol. 2, p. '+m[1]:', p. '+r.pg};
+const isOther=v=>!/^(anf|npnf)/.test(v);
+const yr=y=>y<0?'c. '+(-y)+' BC':y<2000?'c. '+y+' AD':''; const yshort=y=>y<0?(-y)+' BC':String(y);
+const $=id=>document.getElementById(id);
+let READER=false;const cache={};let META=null,view=null,cur=[],shown=0,pinId=null;
+const st={q:'',w:'',e:'all',sort:'lds',hide:false,rel:'3'};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SAVED=LS.get('cfi-saved',[]);const NOPEN=new Set();
+const noteBox=(id,s)=>'<textarea class="note" data-note="'+id+'" placeholder="Your notes on this passage. They stay in this browser; use Export in the Study list to move them." aria-label="Your notes">'+esc(s?.n||'')+'</textarea>';
+const savedIdx=()=>new Map(SAVED.map(s=>[s.r.id,s]));
+let SI=savedIdx();
+const persist=()=>{LS.set('cfi-saved',SAVED);SI=savedIdx();$('msc').textContent=SAVED.length?' ('+fmt(SAVED.length)+')':''};
+const grpOf=t=>{const g=GROUPS.find(g=>g[1].includes(t));return g?g[0]:''};
+const head=(t,k,d)=>{const e=$('tt');e.textContent=t;e.className=t.length>18?'l':t.length>10?'m':'';$('tg').textContent=k||'';$('td').textContent=d||'';document.title=(t==='Loading'?'':t+' · ')+'Church Fathers Study Index';
+  document.querySelectorAll('.top a[data-nav]').forEach(a=>{const on=a.dataset.nav==='saved'?view==='SAVED':a.dataset.nav==='topics'&&view!=='SAVED';if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const prefs=()=>LS.set('cfi2',{v:view,e:st.e,sort:st.sort,hide:st.hide,rel:st.rel});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1700)};
+const flagsOf=r=>{const f=[];const s=(r.s||'').toLowerCase(),a=(r.a||'').toLowerCase();
+  if(s&&!s.startsWith('writer')){if(s.startsWith('opponent'))f.push('Opponent’s view'+(/\((.+)\)/.exec(r.s)?': '+/\((.+)\)/.exec(r.s)[1]:''));else if(s.startsWith('dialogue'))f.push('Dialogue: '+(/\((.+)\)/.exec(r.s)||[,'character'])[1]);else if(s.startsWith('quoted'))f.push('Quoted: '+(/\((.+)\)/.exec(r.s)||[,'document'])[1]);else if(s.startsWith('scripture'))f.push('Scripture paraphrase')}
+  if(a&&!a.startsWith('genuine'))f.push(a[0].toUpperCase()+a.slice(1).replace(/\s*\(.*$/,'')+' authorship');return f};
+const FILE=location.protocol==='file:';window.CFI=window.CFI||{};
+const viaScript=n=>new Promise((ok,no)=>{if(window.CFI[n])return ok(window.CFI[n]);const s=document.createElement('script');s.src='data/'+n+'.js';s.onload=()=>window.CFI[n]?ok(window.CFI[n]):no(new Error('empty'));s.onerror=()=>no(new Error('missing'));document.head.appendChild(s)});
+const loadData=n=>viaScript(n);   // data/<name>.js; the .json copies are not published
+const getTopic=async t=>{if(cache[t])return cache[t];cache[t]=await loadData(t);return cache[t]};
+const isTopic=t=>META&&META.topics[t]!=null;
+const navCount=t=>st.rel==='3'?(META.onpoint[t]||0):(META.topics[t]||0);
+const navHTML=()=>GROUPS.map(([g,ts])=>'<h3>'+g+'</h3>'+ts.map(t=>'<a href="#'+t.toLowerCase()+'" data-t="'+t+'"'+(t===view?' class="on" aria-current="page"':'')+'>'+nice(t)+'<span>'+fmt(navCount(t))+'</span></a>').join('')).join('')
+  +'<div class="sep"></div><a href="#about" data-t="ABOUT"'+(view==='ABOUT'?' class="on" aria-current="page"':'')+'>How this index was built<span></span></a>';
+const terms=()=>st.q.toLowerCase().split(/\s+/).filter(w=>w.length>1);
+const hl=s=>{let h=esc(s);const ts=terms();if(!ts.length)return h;const re=new RegExp('('+ts.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return h.replace(re,'<mark>$1</mark>')};
+const src=()=>view==='SEARCH'?(cache.SEARCH||[]):view==='SAVED'?SAVED.map(s=>s.r):(cache[view]||[]);
+const base=()=>src().filter(r=>(st.e==='all'||(st.e==='other'?isOther(r.v):r.v.startsWith(st.e)))&&(view==='SAVED'||r.r>=+st.rel));
+function filtered(){const ts=terms();let xs=base().filter(r=>(!st.w||r.w===st.w)&&(!st.hide||!flagsOf(r).length)&&(!ts.length||ts.every(t=>(r.h+' '+r.q+' '+(r.c||'')+' '+r.w+' '+r.k+' '+(SI.get(r.id)?.n||'')).toLowerCase().includes(t))));
+  const pn=r=>parseInt(r.pg)||0;
+  if(st.sort==='lds')xs=xs.slice().sort((a,b)=>(b.lr||0)-(a.lr||0)||b.r-a.r||a.y-b.y||a.w.localeCompare(b.w)||pn(a)-pn(b));
+  else if(st.sort==='writer')xs=xs.slice().sort((a,b)=>a.w.localeCompare(b.w)||a.v.localeCompare(b.v)||pn(a)-pn(b));
+  else if(st.sort==='vol')xs=xs.slice().sort((a,b)=>a.v.localeCompare(b.v)||pn(a)-pn(b));
+  else xs=xs.slice().sort((a,b)=>a.y-b.y||a.w.localeCompare(b.w)||a.v.localeCompare(b.v)||pn(a)-pn(b));
+  return xs}
+const homeTopic=r=>(view&&isTopic(view)&&(r.t||[]).includes(view))?view:((r.t||[])[0]||SI.get(r.id)?.t||'');
+const linkFor=r=>location.href.split('#')[0]+'#'+homeTopic(r).toLowerCase()+'/'+r.id;
+function card(r,pin){const f=flagsOf(r),vt=(META.vols[r.v]||{}),others=(r.t||[]).filter(t=>t!==view),s=SI.get(r.id);
+  const tags=(r.r===2&&view!=='SAVED'?'<span class="tag" title="Bears on this topic indirectly">Related</span>':'')+(r.st&&r.r===3?'<span class="tag key">Key passage</span>':'')+f.map(x=>'<span class="tag flag">'+esc(x)+'</span>').join('');
+  const meta=[yr(r.y),hl(r.k),'<span class="vol" title="'+esc(volLong(r.v)+(vt.title&&!isOther(r.v)?': '+vt.title:''))+'">'+esc(volName(r.v))+esc(pgTxt(r))+'</span>',r.wr&&r.wr!==r.w?esc(r.wr):''].filter(Boolean).join(' · ');
+  const noteOpen=view==='SAVED'||(s&&s.n)||NOPEN.has(r.id);
+  const read=READER?'<a class="rd" href="read.html#'+r.v+(r.pg?'/p'+encodeURIComponent(String(r.pg).split(/[-–,]/)[0].trim()):'')+'/'+r.id+'">Read it in context</a>':(vt.url?'<a class="rd" href="'+esc(vt.url)+'" target="_blank" rel="noopener">Read it in context</a>':'');
+  return '<article class="card'+(pin?' pin':'')+'" id="p'+r.id+'">'+(pin?'<p class="pinlbl">Linked passage</p>':'')
+  +'<div class="who"><b>'+hl(r.w)+'</b><span class="meta">'+meta+'</span>'+(tags?'<span class="tags">'+tags+'</span>':'')+'</div>'
+  +'<p class="sum">'+hl(r.h)+'</p><blockquote>“'+hl(r.q)+'”</blockquote>'+(r.c?'<p class="ctx">'+hl(r.c)+'</p>':'')
+  +'<div class="acts"><button class="sv'+(s?' on':'')+'" data-save="'+r.id+'" aria-pressed="'+(s?'true':'false')+'">'+(s?'★ Saved':'Save')+'</button>'+(noteOpen?'':'<button data-notebtn="'+r.id+'">Add a note</button>')+'<button data-copy="'+r.id+'">Copy citation</button><button data-link="'+r.id+'">Copy link</button>'+read
+  +(others.length?'<span class="also">'+(view==='SAVED'?'Topics':'Also in')+others.map(t=>'<a href="#'+t.toLowerCase()+'/'+r.id+'">'+nice(t)+'</a>').join('')+'</span>':'')
+  +(r.lr?'<span class="lds" title="Relevance to LDS doctrine: '+r.lr+' of 5">LDS relevance <b>'+'●'.repeat(r.lr)+'<i>'+'●'.repeat(5-r.lr)+'</i></b></span>':'')+'</div>'
+  +(noteOpen?noteBox(r.id,s):'')+'</article>'}
+const LIFESET=new Set(GROUPS.find(g=>g[0]==='Life and worship')[1]);
+function render(reset){if(reset){const o=$('sort').options[0];if(o)o.text=LIFESET.has(view)?'Strongest first':'Most relevant to LDS doctrine';cur=filtered();shown=0;$('list').innerHTML=''}
+  const next=cur.slice(shown,shown+40);shown+=next.length;
+  $('list').insertAdjacentHTML('beforeend',next.filter(r=>r.id!==pinId).map(r=>card(r)).join(''));
+  if(!cur.length)$('list').innerHTML='<p class="empty">'+(view==='SAVED'&&!SAVED.length?'Your study list is empty. Press Save on any passage to keep it here with your own notes. The list stays in this browser.':'No passages match. Clear the filter, pick another writer'+(st.rel==='3'&&view!=='SAVED'?', switch to Add related,':'')+' or set the collection to All.')+'</p>';
+  $('more').hidden=shown>=cur.length;$('more').textContent='Show '+Math.min(40,cur.length-shown)+' more';
+  const what=view==='SAVED'?'saved passages':st.rel==='3'&&view!=='SEARCH'?'on-point passages':'passages';
+  $('count').textContent=cur.length?('Showing '+fmt(shown)+' of '+fmt(cur.length)+' '+what+(st.w?' by '+st.w:'')):''}
+function writers(){const m=new Map();for(const r of base()){const o=m.get(r.w)||{w:r.w,n:0,y:r.y};o.n++;o.y=Math.min(o.y,r.y);m.set(r.w,o)}return [...m.values()].sort((a,b)=>a.y-b.y||a.w.localeCompare(b.w))}
+function fillWriters(){const ws=writers();$('wsel').innerHTML='<option value="">All writers ('+ws.length+')</option>'+ws.map(o=>'<option value="'+esc(o.w)+'"'+(o.w===st.w?' selected':'')+'>'+esc(o.w)+(o.y<2000?' (c. '+yshort(o.y)+')':'')+' · '+o.n+'</option>').join('')}
+const svg=$('tl');
+function draw(){if($('fig').hidden)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const ws=writers();const und=ws.filter(o=>o.y>=2000),dat=ws.filter(o=>o.y<2000);
+  const L=18,R=18,T=34,B=26,bin=und.length?(W<520?56:86):0,x0=L,x1=W-R-bin-(bin?14:0),Y1=820,ymin=Math.min(60,...dat.map(o=>o.y)),Y0=ymin<60?Math.floor((ymin-40)/100)*100:60;
+  const X=y=>x0+(Math.min(Math.max(y,Y0),Y1)-Y0)/(Y1-Y0)*(x1-x0);const mid=T+(H-T-B)/2;
+  const max=Math.max(1,...ws.map(o=>o.n));const rad=n=>Math.max(3.5,Math.sqrt(n/max)*(W<520?14:22));
+  let g='';const step=(W<520||Y1-Y0>1000)?200:100;for(let y=Math.ceil(Math.max(Y0+40,-1e9)/step)*step;y<=800;y+=step){if(y===0)continue;const x=X(y);g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--rule)"/><text class="tk" x="'+x+'" y="'+(H-8)+'" text-anchor="middle">'+yshort(y)+'</text>'}
+  if(bin){const bx=W-R-bin;g+='<line x1="'+(bx-7)+'" x2="'+(bx-7)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--rule)" stroke-dasharray="3 3"/><text class="tk" x="'+(bx+bin/2)+'" y="'+(H-8)+'" text-anchor="middle">Undated</text>'}
+  const placed=[];const pos=new Map();
+  const put=(o,x)=>{const r=rad(o.n);let best=mid,bo=1e9;for(let k=0;k<80;k++){const y=mid+(k%2?1:-1)*Math.ceil(k/2)*3;if(y-r<T-6||y+r>H-B+4)continue;const ov=placed.reduce((m,p)=>Math.max(m,p.r+r+1-Math.hypot(p.x-x,p.y-y)),0);if(ov<bo){bo=ov;best=y}if(ov<=0)break}placed.push({x,y:best,r});pos.set(o.w,{x,y:best,r})};
+  [...dat].sort((a,b)=>b.n-a.n).forEach(o=>put(o,X(o.y)));[...und].sort((a,b)=>b.n-a.n).forEach((o,i)=>put(o,W-R-bin/2+((i%3)-1)*8));
+  let d='';for(const o of ws){const p=pos.get(o.w),sel=st.w===o.w,dim=st.w&&!sel,u=o.y>=2000;
+    d+='<circle data-w="'+esc(o.w)+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="'+(u?'var(--mut)':'var(--acc)')+'" fill-opacity="'+(dim?0.15:0.5)+'" stroke="'+(sel?'var(--ink)':'var(--bg)')+'" stroke-width="'+(sel?2.5:1)+'"><title>'+esc(o.w)+(o.y<2000?', c. '+o.y:'')+': '+o.n+' passages</title></circle>'}
+  const lab=[];const top=[...ws].sort((a,b)=>b.n-a.n).slice(0,W<520?4:8);if(st.w&&!top.find(o=>o.w===st.w)){const s=ws.find(o=>o.w===st.w);if(s)top.unshift(s)}
+  let t='';for(const o of top){const p=pos.get(o.w);const w=o.w.length*7+8;let lx=Math.min(Math.max(p.x,w/2+2),W-w/2-2),ly=p.y-p.r-6;if(ly<14)ly=p.y+p.r+15;
+    if(lab.some(b=>Math.abs(b.x-lx)<(b.w+w)/2&&Math.abs(b.y-ly)<16)){ly=p.y+p.r+15;if(ly>H-B-2||lab.some(b=>Math.abs(b.x-lx)<(b.w+w)/2&&Math.abs(b.y-ly)<16))continue}
+    lab.push({x:lx,y:ly,w});t+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle"'+(st.w===o.w?' font-weight="600"':'')+'>'+esc(o.w)+'</text>'}
+  svg.innerHTML=g+d+t}
+new ResizeObserver(draw).observe($('fig'));
+svg.addEventListener('click',e=>{const c=e.target.closest('circle');if(!c)return;st.w=st.w===c.dataset.w?'':c.dataset.w;fillWriters();draw();render(true)});
+const setMode=m=>{const reading=m==='list';$('fig').hidden=!reading||view==='SAVED';$('bar').hidden=!reading;$('tools').hidden=view!=='SAVED'||!reading;$('more').hidden=true;if(!reading){$('list').innerHTML='';$('pin').innerHTML='';$('count').textContent=''}};
+function about(){setMode('about');head('How this index was built','About','');
+  const rows=GROUPS.flatMap(g=>g[1]).map(t=>'<tr><td><a href="#'+t.toLowerCase()+'">'+nice(t)+'</a></td><td>'+fmt(META.onpoint[t])+'</td><td>'+fmt((META.topics[t]||0)-(META.onpoint[t]||0))+'</td></tr>').join('');
+  $('list').innerHTML='<div class="about"><p>Every passage here was read from the public-domain Ante-Nicene Fathers and Nicene and Post-Nicene Fathers (38 volumes), plus other public-domain books under "Other books". Those cover the Apocrypha of the King James Bible, the main Old Testament pseudepigrapha (1 and 2 Enoch, Jubilees, 2 Baruch, the Apocalypse of Abraham, the Life of Adam and Eve, the Psalms of Solomon and the Ascension of Isaiah, in Charles’s and his colleagues’ translations), the New Testament apocrypha in M. R. James’s Apocryphal New Testament that the Fathers volumes lack (the Acts of John, Peter, Paul, Andrew and Thomas, the Epistle of the Apostles, the Ethiopic Apocalypse of Peter, gospel fragments and more), the Odes of Solomon, Eusebius’ Preparation for the Gospel and Proof of the Gospel, Pseudo-Dionysius, Cyril of Alexandria on John and against Nestorius, Gregory the Great’s Dialogues, Ephrem the Syrian’s hymns on the faith, the Didascalia Apostolorum, Serapion’s prayer-book, Egeria’s pilgrimage, the ancient creeds in Schaff’s Creeds of Christendom, Bede, Ambrose’s letters, Gregory of Tours, Benedict, Boethius, Cassiodorus, Gildas, Patrick, Prudentius, John of Damascus on images, Irenaeus’ Demonstration, the Apostolic Tradition, and the ancient documents in Ayer’s Source Book, Potts’ Prayers and Brownlie’s Hymns. Books that only repeat works already in the Fathers volumes were left out. Each quote is copied word for word and checked against the source text, with its volume and page.</p>'
+  +'<h3>On point and related</h3><p>Each passage is scored against one plain question per topic. For Deification, for example: can humans become gods or share the divine nature? A passage is <b>on point</b> when the quote itself takes a position on that question, clearly enough to cite as evidence, for either side. It is <b>related</b> when it bears on the question only indirectly. Passages that merely mention the theme are left out. Passages that cut against LDS positions are included exactly as readily as ones that support them.</p>'
+  +'<h3>How it was checked</h3><p>Every on-point and related passage was re-read against its source: scores were set by fixed rules, summaries were rewritten to say only what the quote says, and quotes that stopped short of the point were extended. Independent reviewers then audited fresh random samples of every topic and their corrections were applied. In the final audit about nine in ten on-point passages were confirmed on point; most of the rest were judged related rather than on point. Classic passages the reviewers expected but did not find were looked up and added. Later, every passage from writers before the Council of Nicaea (AD 325) was re-read one by one by a second reviewer, in both directions: 95 in 100 on-point passages held up, 371 related passages were raised to on point, and wrong writer names (for example works now known to be pseudonymous) were corrected.</p>'
+  +'<h3>Relevance to LDS doctrine</h3><p>Within each topic, on-point passages are also rated 1 to 5 for how directly they bear on a Latter-day Saint teaching or a core point of LDS and creedal disagreement, shown as dots beside each passage. A passage that argues against an LDS teaching rates as high as one that supports it, if it speaks just as directly. The default order lists the most relevant first; choose Oldest first to read them in date order.</p>'
+  +'<h3>Flags</h3><p>Outlined tags beside the writer’s name mark what a careful reader must know: the words are an opponent’s view, a character in a dialogue, a quoted document, or scripture paraphrased; or the work’s authorship is disputed, pseudonymous or apocryphal (the Clementine Recognitions, the Apostolic Constitutions, the Pseudo-Isidorian decretals and so on). Use <i>Hide flagged</i> to see only the father speaking in his own genuine work.</p>'
+  +'<h3>Your study list</h3><p>Press Save on any passage, or Add a note. Saved passages and your notes stay in this browser on this device. Use Export in the Study list to move them to another device, or copy or download the list to keep it elsewhere.</p>'
+  +'<h3>Passages by topic</h3><table class="tbl"><tr><th>Topic</th><th>On point</th><th>Related</th></tr>'+rows+'</table></div>'}
+async function show(t,id){const same=t===view;view=t;pinId=id||null;st.w=same?st.w:'';if(!same){$('q').value=st.q=''}
+  $('nav').innerHTML=navHTML();if(isTopic(t))$('tsel').value=t;else $('tsel').value='';
+  if(t==='ABOUT'){about();window.scrollTo(0,0);return}
+  setMode('list');$('rel').style.display=(t==='SAVED')?'none':'';
+  if(t==='SEARCH'){head('Search results','Every topic','Passages in every topic that contain all of your words.')}
+  else if(t==='SAVED'){head('Study list','Your passages','Passages you saved, with your notes. They stay in this browser.')}
+  else{head(nice(t),grpOf(t),DESC[t]||'');$('count').textContent='Loading';$('list').innerHTML='';$('pin').innerHTML='';
+    try{await getTopic(t)}catch(e){$('count').textContent='Could not load this topic. Reload the page to try again.';return}}
+  if(view!==t)return;
+  if(st.w&&!base().some(r=>r.w===st.w))st.w='';
+  fillWriters();draw();
+  const pr=pinId!=null?src().find(r=>r.id===pinId):null;
+  $('pin').innerHTML=pr?card(pr,true):'';
+  render(true);prefs();
+  if(pr)window.scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const [a,b]=h.split('/');const T=(a||'').toUpperCase();
+  if(T==='SAVED')return show('SAVED');if(T==='ABOUT')return show('ABOUT');
+  if(T==='SEARCH'&&b){location.replace('search.html#q='+encodeURIComponent(b));return}
+  if(isTopic(T))return show(T,b&&/^\d+$/.test(b)?+b:null);
+  const s=LS.get('cfi2',{});show(isTopic(s.v)?s.v:'DEIFICATION')}
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a&&a.dataset.t===view&&!pinId)e.preventDefault()});
+$('tsel').addEventListener('change',e=>{location.hash=e.target.value.toLowerCase()});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();render(true)},150)});
+$('wsel').addEventListener('change',e=>{st.w=e.target.value;draw();render(true)});
+$('rel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rel=b.dataset.r;[...$('rel').children].forEach(x=>x.classList.toggle('on',x===b));$('nav').innerHTML=navHTML();if(st.w&&!base().some(r=>r.w===st.w))st.w='';fillWriters();draw();render(true);prefs()});
+$('era').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.e=b.dataset.e;[...$('era').children].forEach(x=>x.classList.toggle('on',x===b));if(st.w&&!base().some(r=>r.w===st.w))st.w='';fillWriters();draw();render(true);prefs()});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;render(true);prefs()});
+$('hide').addEventListener('change',e=>{st.hide=e.target.checked;render(true);prefs()});
+$('ftog').addEventListener('click',()=>{const o=$('bar').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)});
+$('more').addEventListener('click',()=>render(false));
+const findRec=id=>{for(const xs of [cur,src(),SAVED.map(s=>s.r)]){const r=xs.find(x=>x.id===id);if(r)return r}return null};
+const citation=r=>r.w+', '+r.k+' ('+volLong(r.v)+pgTxt(r)+'): “'+r.q+'”';
+const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok)}catch(err){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){}ta.remove();toast(done?ok:'Copying is blocked here')}};
+document.addEventListener('click',e=>{const nb=e.target.closest('button[data-notebtn]');if(nb){const id=+nb.dataset.notebtn;const r=findRec(id);if(!r)return;
+  if(!SI.has(id)){SAVED.push({r,t:homeTopic(r),n:'',at:Date.now()});persist();toast('Saved to study list')}
+  NOPEN.add(id);document.querySelectorAll('button[data-save="'+id+'"]').forEach(x=>{x.classList.add('on');x.textContent='★ Saved';x.setAttribute('aria-pressed',true)});
+  const card=nb.closest('.card');nb.remove();if(card&&!card.querySelector('textarea[data-note]')){card.insertAdjacentHTML('beforeend',noteBox(id,SI.get(id)));card.querySelector('textarea[data-note]').focus()}return}
+  const b=e.target.closest('button[data-save],button[data-copy],button[data-link]');if(!b)return;
+  const id=+(b.dataset.save||b.dataset.copy||b.dataset.link);const r=findRec(id);if(!r)return;
+  if(b.dataset.copy)return copy(citation(r),'Citation copied');
+  if(b.dataset.link)return copy(linkFor(r),'Link copied');
+  const s=SI.get(id);
+  if(s){SAVED=SAVED.filter(x=>x.r.id!==id);persist();toast('Removed from study list');NOPEN.delete(id);if(view!=='SAVED')document.querySelectorAll('textarea[data-note="'+id+'"]').forEach(t=>t.remove());if(view==='SAVED'){b.closest('.card').remove();cur=cur.filter(x=>x.id!==id);if(!SAVED.length)render(true);else render(false)}}
+  else{SAVED.push({r,t:homeTopic(r),n:'',at:Date.now()});persist();toast('Saved to study list')}
+  document.querySelectorAll('button[data-save="'+id+'"]').forEach(x=>{const on=SI.has(id);x.classList.toggle('on',on);x.textContent=on?'★ Saved':'Save';x.setAttribute('aria-pressed',on)})});
+let nt;document.addEventListener('input',e=>{const ta=e.target.closest('textarea[data-note]');if(!ta)return;const s=SI.get(+ta.dataset.note);if(!s)return;s.n=ta.value;clearTimeout(nt);nt=setTimeout(persist,300)});
+const listText=()=>filtered().map(r=>{const s=SI.get(r.id);return citation(r)+(s&&s.n?'\nNote: '+s.n:'')+'\n'+linkFor(r)}).join('\n\n');
+$('copyall').addEventListener('click',()=>{if(!SAVED.length)return toast('Nothing saved yet');copy(listText(),'Study list copied')});
+let DL=null;if(window.claude&&typeof window.claude.use==='function'){claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}
+$('dl').addEventListener('click',async()=>{if(!SAVED.length)return toast('Nothing saved yet');const text='Church Fathers study list\n\n'+listText()+'\n';
+  if(DL){try{await DL.save({filename:'study-list.txt',data:text});}catch(err){toast('Download cancelled')}return}
+  if(window.claude){return copy(listText(),'Download unavailable here, copied instead')}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='study-list.txt';document.body.appendChild(a);a.click();a.remove();toast('Downloading')}catch(err){copy(listText(),'Download blocked, copied instead')}});
+const saveFile=async(name,text,type)=>{if(DL){try{await DL.save({filename:name,data:text});return}catch(err){return toast('Download cancelled')}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Downloading')}catch(err){copy(text,'Download blocked, copied instead')}};
+$('exp').addEventListener('click',()=>{if(!SAVED.length)return toast('Nothing saved yet');const t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  saveFile('church-fathers-study-list-'+d+'.json',JSON.stringify({app:'church-fathers-study-index',v:1,exported:new Date().toISOString(),items:SAVED},null,1),'application/json')});
+$('imp').addEventListener('click',()=>$('impf').click());
+$('impf').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let d;try{d=JSON.parse(await f.text())}catch(err){return toast('That file is not a study list export')}
+  const items=Array.isArray(d)?d:d&&Array.isArray(d.items)?d.items:null;if(!items)return toast('That file is not a study list export');
+  let add=0,upd=0;for(const it of items){if(!it||!it.r||typeof it.r.id!=='number')continue;const s=SI.get(it.r.id);
+    if(!s){SAVED.push({r:it.r,t:it.t||homeTopic(it.r),n:String(it.n||''),at:it.at||Date.now()});SI.set(it.r.id,SAVED[SAVED.length-1]);add++}
+    else if(it.n&&it.n!==s.n){const nn=s.n?(s.n.includes(it.n)?s.n:s.n+'\n\n'+it.n):String(it.n);if(nn!==s.n){s.n=nn;upd++}}}
+  persist();if(view==='SAVED')render(true);toast(add||upd?'Imported: '+add+' new, '+upd+' notes merged':'Nothing new in that file')});
+$('clear').addEventListener('click',()=>{if(!SAVED.length)return;if(!confirm('Remove all '+SAVED.length+' saved passages and notes?'))return;SAVED=[];persist();render(true);toast('Study list cleared')});
+$('gform').addEventListener('submit',e=>{e.preventDefault();const q=$('gq').value.trim();if(q.length<2){$('gq').focus();return}location.href='search.html#q='+encodeURIComponent(q)});
+window.addEventListener('hashchange',route);
+(async()=>{try{META=await loadData('meta')}catch(e){$('tt').textContent='Could not load the index';return}
+  $('gq').title='Search all '+fmt(META.total)+' passages';
+  const p=LS.get('cfi2',{});if(p.e){st.e=p.e;[...$('era').children].forEach(x=>x.classList.toggle('on',x.dataset.e===st.e))}if(p.sort){st.sort=p.sort;$('sort').value=p.sort}if(p.hide){st.hide=true;$('hide').checked=true}if(p.rel){st.rel=p.rel;[...$('rel').children].forEach(x=>x.classList.toggle('on',x.dataset.r===st.rel))}
+  $('tsel').innerHTML='<option value="" disabled>Choose a topic</option>'+GROUPS.map(([g,ts])=>'<optgroup label="'+g+'">'+ts.map(t=>'<option value="'+t+'">'+nice(t)+'</option>').join('')+'</optgroup>').join('');
+  await new Promise(ok=>{const sc=document.createElement('script');sc.src='read/lib.js';sc.onload=()=>{READER=!!(window.CFR&&window.CFR.lib);ok()};sc.onerror=()=>ok();document.head.appendChild(sc);setTimeout(ok,4000)});
+  persist();route()})();
+}
+</script>
+</body>
+</html>
