@@ -39,6 +39,7 @@ main{max-width:860px;margin:0 auto;padding:22px max(4vw,18px) 70px}
 .cnav{display:flex;gap:6px}
 .cnav a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
 .cnav a:hover{border-color:var(--acc);color:var(--acc)}
+.chl{margin:6px 0 0;font-size:15.5px}.chl a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.chl a::after{content:" \2197";font-size:.85em}
 .vtext{margin:12px 0 0;padding:16px 20px;background:var(--panel);border-radius:4px;font:italic 400 19px/1.6 var(--serif)}
 .vtext sup{font:600 12px var(--serif);font-style:normal;color:var(--mut);margin:0 3px 0 6px}
 .vtext sup:first-child{margin-left:0}
@@ -116,7 +117,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
   <nav class="links" aria-label="Site">
     <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="#" data-nav="scripture" aria-current="page">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
-  <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
 </header>
 <section class="band">
@@ -132,6 +133,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
   <div id="results" hidden>
     <a class="back" href="#" id="toBrowse">‹ All books</a>
     <div class="rhead"><h2 id="rtitle"></h2><div class="cnav" id="cnav"></div></div>
+    <p class="chl" id="chl" hidden></p>
     <p class="vtext" id="vtext" hidden></p>
     <div class="vchips" id="vchips"></div>
     <div class="bar">
@@ -169,6 +171,8 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 <footer class="site"><p>Built from the references printed in the Ante-Nicene Fathers, the Nicene and Post-Nicene Fathers and the other public-domain books in the <a href="read.html">Library</a>. Verse text: King James Version.</p></footer>
 <script src="site.js"></script>
 <script src="search-engine.js"></script>
+<script src="refs.js"></script>
+<script src="marks.js"></script>
 <script>
 {
 const E=window.CFSEngine;
@@ -239,6 +243,8 @@ async function show(ref){const my=++token;
   if(ref.v&&B.vc[ref.ch-1]&&ref.v>B.vc[ref.ch-1]){ref.v=0;ref.v2=0}
   if(ref.v2&&ref.v2<ref.v)ref.v2=0;
   const lab=label(ref.b,ref.ch,ref.v,ref.v2);document.title=lab+' · Scripture · Church Fathers Study Index';$('rtitle').textContent=lab;$('rq').value=lab;
+  const cu=window.CFRefs?CFRefs.churchUrl(ref.b,ref.ch,ref.v,ref.v2):'';
+  $('chl').hidden=!cu;$('chl').innerHTML=cu?'<a href="'+cu+'" target="_blank" rel="noopener">Read '+esc(lab)+' in the scriptures at ChurchofJesusChrist.org</a>':'';
   const prev=ref.ch>1?{b:ref.b,ch:ref.ch-1}:null,next=ref.ch<B.nch?{b:ref.b,ch:ref.ch+1}:null;
   $('cnav').innerHTML=(prev?'<a href="'+hashOf(prev)+'">‹ '+esc(label(prev.b,prev.ch))+'</a>':'')+(next?'<a href="'+hashOf(next)+'">'+esc(label(next.b,next.ch))+' ›</a>':'');
   $('count').textContent='Loading';
@@ -299,7 +305,7 @@ async function page(){const my=token;$('more').hidden=true;const busy=document.c
   try{while(n<20&&cur<list.length){const batch=[];while(batch.length+n<20&&cur<list.length)batch.push(list[cur++]);
       const out=await items(batch);if(my!==token)return;html+=out.join('');n+=batch.filter(x=>x.c||x.o).length}}
   catch(e){console.error(e);busy.textContent='Could not load these results. Reload the page to try again.';return}
-  busy.remove();$('res').insertAdjacentHTML('beforeend',html);$('more').hidden=cur>=list.length}
+  busy.remove();$('res').insertAdjacentHTML('beforeend',html);paintHits();$('more').hidden=cur>=list.length}
 
 /* ---------- one result */
 const clean=s=>String(s).replace(/\{p\. [^}]*\}/g,'').replace(/\[\^[^\]]*\]/g,'').replace(/[*\\]/g,'').replace(/^#{1,6}\s+/,'').replace(/^>\s/,'').replace(/^•\s*/,'').replace(/\s*\|\s*/g,' · ');
@@ -329,11 +335,12 @@ async function items(batch){
     const o=M.vols[m.vi],other=o[1]==='o';const bookN=other?(o[2]||o[3]):volName(o[0]);
     const pth=path.filter(p=>p&&p.toLowerCase()!==String(o[3]).toLowerCase()&&p.toLowerCase()!==String(o[2]).toLowerCase()&&!/^title page/i.test(p));
     const top=other?bookN:(pth[0]||bookN);
-    const metaL=(other?pth.slice(-2):[bookN,...pth.slice(1).slice(-2)]).concat(pg?['p. '+pg]:[]).filter(Boolean).map(esc).join(' · ');
+    const metaArr=(other?pth.slice(-2):[bookN,...pth.slice(1).slice(-2)]).concat(pg?['p. '+pg]:[]).filter(Boolean);const metaL=metaArr.map(esc).join(' · '),metaPlain=metaArr.join(' · ');
     if(x.c){// commentary: its heading, then the opening of the text
-      let body='';for(let k=m.ln+1;k<lines.length&&k<m.ln+12;k++){const L=lines[k];if(!L.trim()||/^#{1,6}\s/.test(L))continue;const c=squash(clean(L)).trim();if(c.length<25)continue;body=L;break}
+      let body='',bl=-1;for(let k=m.ln+1;k<lines.length&&k<m.ln+12;k++){const L=lines[k];if(!L.trim()||/^#{1,6}\s/.test(L))continue;const c=squash(clean(L)).trim();if(c.length<25)continue;body=L;bl=k;break}
       const href='read.html#'+m.vol+'/s'+m.sec+'/h'+x.c.k;
-      return '<article class="hit"><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span></div><p class="ctitle">'+esc(x.c.title)+'</p>'+(body?'<p class="snip">'+lead(body)+'</p>':'')+'<div class="acts"><a href="'+href+'">Read it</a></div></article>'}
+      const da=bl>=0?attrs(m,bl,body,top,metaPlain):'';
+      return '<article class="hit"'+da+'><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span></div><p class="ctitle">'+esc(x.c.title)+'</p>'+(body?'<p class="snip">'+lead(body)+'</p>':'')+'<div class="acts"><a href="'+href+'">Read it</a></div></article>'}
     const h=x.o.a;let snip,href,fnote='';
     if(h[1]===1){const mk='[^'+h[2]+']';const at=raw.indexOf(mk);
       if(at>=0){let a=at;const lim=Math.max(0,at-220);for(let k=at-1;k>=lim;k--){const ch=raw[k];if(('.?!'.includes(ch)&&k<at-3&&/\s/.test(raw[k+1]||''))||'“"'.includes(ch)&&k<at-12){a=k+1;break}if(k===lim)a=k}snip=around(raw,a,at)}else snip=lead(raw);
@@ -344,8 +351,23 @@ async function items(batch){
     const le=off+raw.length;const ip=(d.p||[]).find(e=>{const sp=e[3]||[];for(let k=0;k<sp.length;k+=2)if(sp[k]<le&&sp[k+1]>off)return true;return false});
     const ti=ip?'<a class="ti" href="index.html#'+esc(String(TOPICS[ip[2][0]]||'').toLowerCase())+'/'+ip[0]+'"><span>In the topic index</span><em>'+esc(ip[1])+'</em></a>':'';
     const vs=[...x.o.vs].sort((a,b)=>a-b);const vlab=(!R.ref.v||(R.ref.v2&&R.ref.v2!==R.ref.v))&&vs.length?'<span class="vs">'+(vs.length===1?'Verse ':'Verses ')+rng(vs)+'</span>':'';
-    return '<article class="hit"><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span>'+vlab+'</div><p class="snip">'+snip+'</p>'+fnote+'<div class="acts"><a href="'+href+'">Read it in context</a>'+ti+'</div></article>'})}
+    return '<article class="hit"'+attrs(m,m.ln,raw,top,metaPlain)+'><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span>'+vlab+'</div><p class="snip">'+snip+'</p>'+fnote+'<div class="acts"><a href="'+href+'">Read it in context</a>'+ti+'</div></article>'})}
 const rng=vs=>{const out=[];let a=vs[0],p=vs[0];for(let i=1;i<=vs.length;i++){const v=vs[i];if(v===p+1){p=v;continue}out.push(a===p?a:a+'–'+p);a=p=v}return out.join(', ')};
+
+
+/* ---------- your highlights in these results (marks.js): select words in a result and press Highlight */
+const FULL=new Map();
+function attrs(m,ln,raw,who,meta){const key=m.vol+'/'+m.sec+'/'+ln;FULL.set(key,squash(clean(raw)).trim());
+  return ' data-k="'+esc(key)+'" data-vol="'+esc(m.vol)+'" data-sec="'+m.sec+'" data-ln="'+ln+'" data-w="'+esc(who)+'" data-m="'+esc(meta)+'"'}
+function paintHits(){document.querySelectorAll('#res .hit[data-k]').forEach(a=>{const sn=a.querySelector('.snip');if(!sn)return;MK.unpaint(sn);
+  const vol=a.dataset.vol,sec=+a.dataset.sec,ln=+a.dataset.ln;
+  for(const m of MK.list()){if(m.s!=='lib'||m.vol!==vol||m.sec!==sec||!MK.visible(m))continue;for(const p of m.P||[])if(p.l===ln)MK.paint(sn,p.q,0,m,'.el')}})}
+MK.selectable('#res .hit[data-k] .snip',(range,sn)=>{const a=sn.closest('.hit');const parts=MK.capture(range,[sn],'.el');if(!parts.length)return null;
+  const q=parts[0].q,full=FULL.get(a.dataset.k)||'';const tm=MK.textmap(sn,'.el');let at=-1;for(let k=0;k<=parts[0].n;k++)at=tm.s.indexOf(q,at+1);
+  const before=at>0?tm.s.slice(Math.max(0,at-60),at):'';let best=0,bestScore=-1,n=0,j=full.indexOf(q);
+  while(j>=0){let sc=0;while(sc<before.length&&j-sc-1>=0&&full[j-sc-1]===before[before.length-sc-1])sc++;if(sc>bestScore){bestScore=sc;best=n}n++;j=full.indexOf(q,j+1)}
+  return {s:'lib',vol:a.dataset.vol,sec:+a.dataset.sec,P:[{l:+a.dataset.ln,q,n:best}],x:q,w:a.dataset.w,m:a.dataset.m}});
+MK.on(()=>paintHits());
 
 /* ---------- events */
 $('rform').addEventListener('submit',async e=>{e.preventDefault();await getIndex();const q=$('rq').value.trim();if(!q){$('rq').focus();return}

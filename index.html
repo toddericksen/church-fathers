@@ -121,7 +121,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px}
   <nav class="links" aria-label="Site">
     <a href="#" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
-  <a href="#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
 </header>
 <section class="band">
@@ -159,6 +159,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px}
 </div>
 <footer class="site"><p>Quotes are copied word for word from the Ante-Nicene Fathers (1885) and the Nicene and Post-Nicene Fathers, Series 1 and 2 (1886 to 1900), the public-domain editions transcribed by the Christian Classics Ethereal Library, and from other public-domain translations (the King James Apocrypha, the Old Testament pseudepigrapha, M. R. James’s Apocryphal New Testament, the Odes of Solomon, Eusebius, Cyril of Alexandria, Ephrem the Syrian, the Didascalia, Bede and more). Each was checked against its text. Pages are the printed pages of those books; a few of the other books have no page numbers. Summaries and context lines are study aids written for this index, not part of the ancient text. <a href="#about">How this index was built</a>.</p></footer>
 <div class="toast" id="toast" role="status"></div>
+<script src="marks.js"></script>
 <script>
 {
 const GROUPS=[['Method',['EPISTEMOLOGY','ENGAGING-CRITICS']],['God and salvation',['GODHEAD-VS-TRINITY','NATURE-OF-GOD','DEIFICATION','GRACE-AND-WORKS','PREMORTAL-AND-PLAN']],['Church and authority',['PRIESTHOOD-AUTHORITY','PROPHETIC-FALLIBILITY','CHURCH-INSTITUTION','ARE-MORMONS-CHRISTIAN']],['Scripture',['SOLA-SCRIPTURA','BIBLE-INERRANCY']],['Temple and ordinances',['TEMPLE','ORDINANCES']],['Other',['UNSORTED']],['Life and worship',['WORSHIP-AND-PRAYER','INITIATION','FEASTS-AND-FASTS','DAILY-LIFE','FAMILY-AND-SOCIETY','PERSECUTION-AND-MARTYRDOM','DEATH-AND-BURIAL','CHARITY-AND-COMMUNITY']]];
@@ -200,11 +201,13 @@ const $=id=>document.getElementById(id);
 let READER=false;const cache={};let META=null,view=null,cur=[],shown=0,pinId=null;
 const st={q:'',w:'',e:'all',sort:'lds',hide:false,rel:'3'};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let SAVED=LS.get('cfi-saved',[]);const NOPEN=new Set();
-const noteBox=(id,s)=>'<textarea class="note" data-note="'+id+'" placeholder="Your notes on this passage. They stay in this browser; use Export in the Study list to move them." aria-label="Your notes">'+esc(s?.n||'')+'</textarea>';
+/* saved passages live in your notebooks (marks.js); SAVED is this page's view of them */
+const savedArr=()=>MK.list().filter(m=>m.k==='p').map(m=>({r:m.r,t:m.t,n:m.note,at:m.c,mid:m.id}));
+let SAVED=savedArr();const NOPEN=new Set();
+const noteBox=(id,s)=>'<textarea class="note" data-note="'+id+'" placeholder="Your notes on this passage. They are kept with it in your notebooks." aria-label="Your notes">'+esc(s?.n||'')+'</textarea>';
 const savedIdx=()=>new Map(SAVED.map(s=>[s.r.id,s]));
 let SI=savedIdx();
-const persist=()=>{LS.set('cfi-saved',SAVED);SI=savedIdx();$('msc').textContent=SAVED.length?' ('+fmt(SAVED.length)+')':''};
+const persist=()=>{SAVED=savedArr();SI=savedIdx();MK.count()};
 const grpOf=t=>{const g=GROUPS.find(g=>g[1].includes(t));return g?g[0]:''};
 const head=(t,k,d)=>{const e=$('tt');e.textContent=t;e.className=t.length>18?'l':t.length>10?'m':'';$('tg').textContent=k||'';$('td').textContent=d||'';document.title=(t==='Loading'?'':t+' · ')+'Church Fathers Study Index';
   document.querySelectorAll('.top a[data-nav]').forEach(a=>{const on=a.dataset.nav==='saved'?view==='SAVED':a.dataset.nav==='topics'&&view!=='SAVED';if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
@@ -249,7 +252,7 @@ function card(r,pin){const f=flagsOf(r),vt=(META.vols[r.v]||{}),others=(r.t||[])
 const LIFESET=new Set(GROUPS.find(g=>g[0]==='Life and worship')[1]);
 function render(reset){if(reset){const o=$('sort').options[0];if(o)o.text=LIFESET.has(view)?'Strongest first':'Most relevant to LDS doctrine';cur=filtered();shown=0;$('list').innerHTML=''}
   const next=cur.slice(shown,shown+40);shown+=next.length;
-  $('list').insertAdjacentHTML('beforeend',next.filter(r=>r.id!==pinId).map(r=>card(r)).join(''));
+  $('list').insertAdjacentHTML('beforeend',next.filter(r=>r.id!==pinId).map(r=>card(r)).join(''));paintCards();
   if(!cur.length)$('list').innerHTML='<p class="empty">'+(view==='SAVED'&&!SAVED.length?'Your study list is empty. Press Save on any passage to keep it here with your own notes. The list stays in this browser.':'No passages match. Clear the filter, pick another writer'+(st.rel==='3'&&view!=='SAVED'?', switch to Add related,':'')+' or set the collection to All.')+'</p>';
   $('more').hidden=shown>=cur.length;$('more').textContent='Show '+Math.min(40,cur.length-shown)+' more';
   const what=view==='SAVED'?'saved passages':st.rel==='3'&&view!=='SEARCH'?'on-point passages':'passages';
@@ -283,7 +286,7 @@ function about(){setMode('about');head('How this index was built','About','');
   +'<h3>How it was checked</h3><p>Every on-point and related passage was re-read against its source: scores were set by fixed rules, summaries were rewritten to say only what the quote says, and quotes that stopped short of the point were extended. Independent reviewers then audited fresh random samples of every topic and their corrections were applied. In the final audit about nine in ten on-point passages were confirmed on point; most of the rest were judged related rather than on point. Classic passages the reviewers expected but did not find were looked up and added. Later, every passage from writers before the Council of Nicaea (AD 325) was re-read one by one by a second reviewer, in both directions: 95 in 100 on-point passages held up, 371 related passages were raised to on point, and wrong writer names (for example works now known to be pseudonymous) were corrected.</p>'
   +'<h3>Relevance to LDS doctrine</h3><p>Within each topic, on-point passages are also rated 1 to 5 for how directly they bear on a Latter-day Saint teaching or a core point of LDS and creedal disagreement, shown as dots beside each passage. A passage that argues against an LDS teaching rates as high as one that supports it, if it speaks just as directly. The default order lists the most relevant first; choose Oldest first to read them in date order.</p>'
   +'<h3>Flags</h3><p>Outlined tags beside the writer’s name mark what a careful reader must know: the words are an opponent’s view, a character in a dialogue, a quoted document, or scripture paraphrased; or the work’s authorship is disputed, pseudonymous or apocryphal (the Clementine Recognitions, the Apostolic Constitutions, the Pseudo-Isidorian decretals and so on). Use <i>Hide flagged</i> to see only the father speaking in his own genuine work.</p>'
-  +'<h3>Your study list</h3><p>Press Save on any passage, or Add a note. Saved passages and your notes stay in this browser on this device. Use Export in the Study list to move them to another device, or copy or download the list to keep it elsewhere.</p>'
+  +'<h3>Your notebooks</h3><p>Press Save on any passage, or select words in a quote, or anywhere in the Library, and press Highlight. Give each one labels, which work as notebooks, and add your own notes. They stay in this browser, and on the <a href="notebooks.html">Notebooks</a> page you can sync them to your other devices through a private gist in your GitHub account, or export them to a file.</p>'
   +'<h3>Passages by topic</h3><table class="tbl"><tr><th>Topic</th><th>On point</th><th>Related</th></tr>'+rows+'</table></div>'}
 async function show(t,id){const same=t===view;view=t;pinId=id||null;st.w=same?st.w:'';if(!same){$('q').value=st.q=''}
   $('nav').innerHTML=navHTML();if(isTopic(t))$('tsel').value=t;else $('tsel').value='';
@@ -297,11 +300,11 @@ async function show(t,id){const same=t===view;view=t;pinId=id||null;st.w=same?st
   if(st.w&&!base().some(r=>r.w===st.w))st.w='';
   fillWriters();draw();
   const pr=pinId!=null?src().find(r=>r.id===pinId):null;
-  $('pin').innerHTML=pr?card(pr,true):'';
+  $('pin').innerHTML=pr?card(pr,true):'';paintCards();
   render(true);prefs();
   if(pr)window.scrollTo(0,0)}
 function route(){const h=decodeURIComponent(location.hash.slice(1));const [a,b]=h.split('/');const T=(a||'').toUpperCase();
-  if(T==='SAVED')return show('SAVED');if(T==='ABOUT')return show('ABOUT');
+  if(T==='SAVED'){location.replace('notebooks.html');return}if(T==='ABOUT')return show('ABOUT');
   if(T==='SEARCH'&&b){location.replace('search.html#q='+encodeURIComponent(b));return}
   if(isTopic(T))return show(T,b&&/^\d+$/.test(b)?+b:null);
   const s=LS.get('cfi2',{});show(isTopic(s.v)?s.v:'DEIFICATION')}
@@ -316,10 +319,21 @@ $('hide').addEventListener('change',e=>{st.hide=e.target.checked;render(true);pr
 $('ftog').addEventListener('click',()=>{const o=$('bar').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)});
 $('more').addEventListener('click',()=>render(false));
 const findRec=id=>{for(const xs of [cur,src(),SAVED.map(s=>s.r)]){const r=xs.find(x=>x.id===id);if(r)return r}return null};
+/* highlights inside the quotes: select words in a quote and press Highlight */
+function paintCards(){document.querySelectorAll('#list .card blockquote,#pin .card blockquote').forEach(bq=>{MK.unpaint(bq);const pid=+bq.closest('.card').id.slice(1);
+  for(const m of MK.list())if(m.s==='pas'&&m.k==='h'&&m.pid===pid&&MK.visible(m))for(const p of m.P||[])MK.paint(bq,p.q,p.n,m,null)})}
+MK.selectable('.card blockquote',(range,bq)=>{const pid=+bq.closest('.card').id.slice(1);const r=findRec(pid);if(!r)return null;
+  const parts=MK.capture(range,[bq],null);if(!parts.length)return null;
+  return {s:'pas',pid,r,t:homeTopic(r),P:parts.map(p=>({q:p.q,n:p.n})),x:parts.map(p=>p.q).join(' ')}});
+MK.on(()=>{SAVED=savedArr();SI=savedIdx();
+  document.querySelectorAll('button[data-save]').forEach(x=>{const on=SI.has(+x.dataset.save);x.classList.toggle('on',on);x.textContent=on?'★ Saved':'Save';x.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('textarea[data-note]').forEach(t=>{const s=SI.get(+t.dataset.note);if(s&&document.activeElement!==t&&t.value!==(s.n||''))t.value=s.n||''});
+  paintCards()});
+
 const citation=r=>r.w+', '+r.k+' ('+volLong(r.v)+pgTxt(r)+'): “'+r.q+'”';
 const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok)}catch(err){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){}ta.remove();toast(done?ok:'Copying is blocked here')}};
 document.addEventListener('click',e=>{const nb=e.target.closest('button[data-notebtn]');if(nb){const id=+nb.dataset.notebtn;const r=findRec(id);if(!r)return;
-  if(!SI.has(id)){SAVED.push({r,t:homeTopic(r),n:'',at:Date.now()});persist();toast('Saved to study list')}
+  if(!SI.has(id)){MK.togglePassage(r,homeTopic(r));persist();toast('Saved to your notebooks')}
   NOPEN.add(id);document.querySelectorAll('button[data-save="'+id+'"]').forEach(x=>{x.classList.add('on');x.textContent='★ Saved';x.setAttribute('aria-pressed',true)});
   const card=nb.closest('.card');nb.remove();if(card&&!card.querySelector('textarea[data-note]')){card.insertAdjacentHTML('beforeend',noteBox(id,SI.get(id)));card.querySelector('textarea[data-note]').focus()}return}
   const b=e.target.closest('button[data-save],button[data-copy],button[data-link]');if(!b)return;
@@ -327,10 +341,10 @@ document.addEventListener('click',e=>{const nb=e.target.closest('button[data-not
   if(b.dataset.copy)return copy(citation(r),'Citation copied');
   if(b.dataset.link)return copy(linkFor(r),'Link copied');
   const s=SI.get(id);
-  if(s){SAVED=SAVED.filter(x=>x.r.id!==id);persist();toast('Removed from study list');NOPEN.delete(id);if(view!=='SAVED')document.querySelectorAll('textarea[data-note="'+id+'"]').forEach(t=>t.remove());if(view==='SAVED'){b.closest('.card').remove();cur=cur.filter(x=>x.id!==id);if(!SAVED.length)render(true);else render(false)}}
-  else{SAVED.push({r,t:homeTopic(r),n:'',at:Date.now()});persist();toast('Saved to study list')}
+  if(s){MK.remove(s.mid);persist();toast('Removed from your notebooks');NOPEN.delete(id);if(view!=='SAVED')document.querySelectorAll('textarea[data-note="'+id+'"]').forEach(t=>t.remove());if(view==='SAVED'){b.closest('.card').remove();cur=cur.filter(x=>x.id!==id);if(!SAVED.length)render(true);else render(false)}}
+  else{const m=MK.togglePassage(r,homeTopic(r));persist();if(m)MK.edit(m.id,b)}
   document.querySelectorAll('button[data-save="'+id+'"]').forEach(x=>{const on=SI.has(id);x.classList.toggle('on',on);x.textContent=on?'★ Saved':'Save';x.setAttribute('aria-pressed',on)})});
-let nt;document.addEventListener('input',e=>{const ta=e.target.closest('textarea[data-note]');if(!ta)return;const s=SI.get(+ta.dataset.note);if(!s)return;s.n=ta.value;clearTimeout(nt);nt=setTimeout(persist,300)});
+let nt;document.addEventListener('input',e=>{const ta=e.target.closest('textarea[data-note]');if(!ta)return;const s=SI.get(+ta.dataset.note);if(!s)return;s.n=ta.value;clearTimeout(nt);const v=ta.value,mid=s.mid;nt=setTimeout(()=>MK.update(mid,{note:v}),300)});
 const listText=()=>filtered().map(r=>{const s=SI.get(r.id);return citation(r)+(s&&s.n?'\nNote: '+s.n:'')+'\n'+linkFor(r)}).join('\n\n');
 $('copyall').addEventListener('click',()=>{if(!SAVED.length)return toast('Nothing saved yet');copy(listText(),'Study list copied')});
 let DL=null;if(window.claude&&typeof window.claude.use==='function'){claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}

@@ -41,7 +41,7 @@ h3{font:400 30px/1.2 var(--disp);letter-spacing:.03em;margin:0}
 .ch i{position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
 .ch.on i{background:var(--accink)}
 .chap{margin-top:34px;padding-top:26px;border-top:1px solid var(--rule)}
-.sxl{margin:10px 0 0;font-size:15.5px}.sxl a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sxl{margin:10px 0 0;font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 22px}.sxl a.ext::after{content:" \2197";font-size:.85em}.sxl a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .chap:empty{display:none}
 .chap>h3{font-size:40px;letter-spacing:.06em;text-transform:uppercase}
 .sub{font-size:15.5px;color:var(--mut);margin:6px 0 0}
@@ -84,7 +84,7 @@ main>footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px}
   <nav class="links" aria-label="Site">
     <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="#" data-nav="nt" aria-current="page">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
-  <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
 </header>
 <section class="band">
@@ -104,6 +104,7 @@ main>footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px}
   </footer>
 </main>
 <script src="site.js"></script>
+<script src="refs.js"></script>
 <script src="nt.js"></script>
 <script>
 const NAMES={'WORSHIP-AND-PRAYER':'Worship and prayer','INITIATION':'Becoming a Christian','FEASTS-AND-FASTS':'Feasts and fasts','DAILY-LIFE':'Daily life and morals','FAMILY-AND-SOCIETY':'Family, women and slaves','PERSECUTION-AND-MARTYRDOM':'Persecution and martyrdom','DEATH-AND-BURIAL':'Death and burial','CHARITY-AND-COMMUNITY':'Charity and community','ARE-MORMONS-CHRISTIAN':'Are Mormons Christian','GODHEAD-VS-TRINITY':'Godhead vs Trinity','PREMORTAL-AND-PLAN':'Premortal life and the plan','NATURE-OF-GOD':'Nature of God','GRACE-AND-WORKS':'Grace and works','PRIESTHOOD-AUTHORITY':'Priesthood authority','PROPHETIC-FALLIBILITY':'Prophets and fallibility','CHURCH-INSTITUTION':'Church order and funds','SOLA-SCRIPTURA':'Scripture and canon','BIBLE-INERRANCY':'Bible text and reliability','ENGAGING-CRITICS':'Engaging critics','EPISTEMOLOGY':'How truth is known','DEIFICATION':'Deification','TEMPLE':'Temple','ORDINANCES':'Ordinances','UNSORTED':'Other questions'};
@@ -136,7 +137,8 @@ function renderChap(){const k=curBook+'|'+curCh, rows=C[k]||[];
   const byW={};rows.forEach(r=>(byW[r[0]]=byW[r[0]]||[]).push(r));
   const np=rows.reduce((s,r)=>s+r[5],0);
   let h='<h3>'+esc(curBook)+(NCH[curBook]>1?' '+curCh:'')+'</h3><p class="sub">'+(rows.length?rows.length+(rows.length===1?' commentary or homily':' commentaries and homilies')+(np?' · '+np+' indexed passages':''):'')+'</p>';
-  h+='<p class="sxl"><a href="scripture.html#'+enc(curBook)+'/'+curCh+'">Every place the Library cites '+esc(curBook)+(NCH[curBook]>1?' '+curCh:'')+', verse by verse</a></p>';
+  const cu=window.CFRefs?CFRefs.churchUrl(curBook,curCh):'';
+  h+='<p class="sxl"><a href="scripture.html#'+enc(curBook)+'/'+curCh+'">Every place the Library cites '+esc(curBook)+(NCH[curBook]>1?' '+curCh:'')+', verse by verse</a>'+(cu?'<a class="ext" href="'+cu+'" target="_blank" rel="noopener">Read '+esc(curBook)+(NCH[curBook]>1?' '+curCh:'')+' at ChurchofJesusChrist.org</a>':'')+'</p>';
   if(!rows.length)h+='<p class="emptynote">Nothing in the library comments on this chapter section by section. Try the neighboring chapters, or search the topic index for a verse.</p>';
   ORDER.forEach(w=>{const rs=byW[w];if(!rs)return;
     h+='<div class="wr"><h4>'+esc(w||'Other writers')+'</h4><p class="when">'+esc(WHEN[w]||'')+'</p><ul class="items">';

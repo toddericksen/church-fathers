@@ -11,7 +11,8 @@ A study index of the early Christian writers, arranged by topic, with a reading 
 - **New Testament:** the Fathers' comments arranged by book and chapter, alongside a 2027 reading schedule.
 - **Scripture:** look up any Bible verse and see the commentaries on it and every paragraph in the Library that cites it, from the references in the text and the editors' footnotes. The verse text shown is the King James Version.
 - **Search:** every passage and every paragraph of the Library. It handles phrases in quotes, `baptiz*` and `-word`.
-- **Study list:** save passages and add your own notes. They stay in your browser, and Export and Import move them between devices.
+- **Notebooks:** select words in the Library, in a topic page's quotes or in Scripture results and press Highlight, or press Save to keep a whole passage. Give each mark any number of labels and a note, then filter the reader by label as you read or browse a label's notebook on the Notebooks page. Everything stays in your browser. To share it between devices, paste a GitHub token with only the gist scope on the Notebooks page; the notebooks are then kept in a private gist in your own account (`marks.js`).
+- **Church scripture links:** Bible references in footnotes, New Testament chapters and Scripture results link to the same passage at ChurchofJesusChrist.org (`refs.js`).
 
 ## Sources
 

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notebooks · Church Fathers Study Index</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%239e3d22%22/%3E%3Cg fill=%22none%22 stroke=%22%23fbf6ee%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 16c5-7 14-7 19 0-5 7-14 7-19 0z%22/%3E%3Cpath d=%22M23 16l5-4.5M23 16l5 4.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.bandin{align-items:flex-end}
+.syncp{flex:0 1 420px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.syncp .st{display:inline-flex;align-items:center;gap:8px}
+.syncp .dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.syncp .dot.ok{background:#4f9a62}.syncp .dot.err{background:var(--acc)}.syncp .dot.busy{background:#d6a23a}
+.syncp a{color:var(--acc)}
+.wrapn{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;max-width:1120px;margin:0 auto;padding:26px max(4vw,18px) 70px}
+.nav h2{font:400 14px/1.3 var(--caps);letter-spacing:.12em;color:var(--acc);margin:0 0 8px}
+.nav a{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:16px}
+.nav a i{width:11px;height:11px;border-radius:50%;background:var(--c,var(--mut));flex:none}
+.nav a span{margin-left:auto;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.nav a:hover{background:var(--panel)}
+.nav a.on{background:var(--acc);color:var(--accink)}.nav a.on span{color:inherit}
+.nav .sep{height:1px;background:var(--rule);margin:10px 0}
+.nav form{display:flex;gap:6px;margin-top:10px}
+.nav input{flex:1;min-width:0;height:38px;border:1px solid var(--rule);border-radius:999px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink)}
+.nav button,.pillb{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);font-size:15px;cursor:pointer;color:var(--ink)}
+.nav button:hover,.pillb:hover{border-color:var(--acc);color:var(--acc)}
+.nhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.nhead h2{font:400 36px/1.15 var(--disp);letter-spacing:.04em;margin:0;display:flex;align-items:center;gap:12px}
+.nhead h2 i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.ltools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw{display:inline-flex;gap:6px;align-items:center}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0}
+.sw button.on{border-color:var(--ink)}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}
+.fbar input[type=search]{flex:1 1 220px;height:42px;border:1px solid var(--rule);border-radius:999px;padding:0 16px;font-size:15.5px;background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--bg)}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:15px;white-space:nowrap;color:var(--ink)}
+.seg button.on{background:var(--acc);color:var(--accink)}
+select{height:42px;border:1px solid var(--rule);border-radius:999px;background:var(--bg) var(--chev) no-repeat right 14px center;padding:0 34px 0 16px;font-size:15px;appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--ink)}
+.count{margin:10px 0 0;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--mut);font-size:15px}
+.mk{padding:20px 0 18px;border-bottom:1px solid var(--rule)}
+.mk .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.mk .who b{font:400 18px/1.3 var(--caps);letter-spacing:.08em;color:var(--acc)}
+.mk .meta{font-size:15px;color:var(--mut)}
+.mk .kind{font:400 12.5px/1.6 var(--caps);letter-spacing:.08em;color:var(--mut);border:1px solid var(--rule);border-radius:999px;padding:0 9px}
+.mk blockquote{margin:10px 0 0;padding:4px 0 4px 16px;border-left:4px solid var(--c);font-size:17.5px;line-height:1.65}
+.mk .sum{margin:8px 0 0;font-size:15.5px;color:var(--ink2)}
+.mk .note{margin:10px 0 0;padding:10px 14px;background:var(--panel);border-radius:4px;font-size:16px;line-height:1.55;white-space:pre-wrap}
+.mk .lbs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.mk .lb{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,var(--bg));font-size:14px;text-decoration:none;color:var(--ink)}
+.mk .lb i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mk .acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px;font-size:15px}
+.mk .acts a,.mk .acts button{display:inline-flex;align-items:center;min-height:40px;color:var(--acc);background:none;border:0;padding:0;font-size:15px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.empty{padding:26px 0;color:var(--mut);font-size:16.5px;line-height:1.6}
+.more{display:flex;margin:22px auto 0}
+.box{margin:40px 0 0;padding:22px 24px;background:var(--panel);border-radius:6px}
+.box h3{font:400 24px/1.25 var(--disp);letter-spacing:.03em;margin:0 0 8px}
+.box p,.box li{font-size:16px;line-height:1.6}
+.box ol{margin:8px 0 0;padding-left:22px}
+.box form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.box input[type=password],.box input[type=text]{flex:1 1 280px;height:42px;border:1px solid var(--rule);border-radius:999px;padding:0 16px;font-size:15px;background:var(--bg);color:var(--ink)}
+.box .err{color:var(--acc);font-weight:600}
+.box .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.box a{color:var(--acc)}
+.fine{font-size:14.5px;color:var(--mut)}
+@media(max-width:900px){
+  .wrapn{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 16px 50px}
+  .nav{border-bottom:1px solid var(--rule);padding-bottom:12px}
+  .nav .ls{display:flex;flex-wrap:wrap;gap:6px}
+  .nav a{min-height:34px;border:1px solid var(--rule);border-radius:999px;padding:0 12px;font-size:15px}
+  .nav a span{margin-left:4px}
+  .nav .sep{display:none}
+  .nhead h2{font-size:30px}
+  .box{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
+  <nav class="links" aria-label="Site">
+    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
+  </nav>
+  <a href="#" class="sl" data-nav="saved" aria-current="page">Notebooks<span id="msc"></span></a>
+  <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
+</header>
+<section class="band">
+  <div class="bandin">
+    <div class="bt"><p class="kick">Your highlights, saved passages and notes</p><h1>Notebooks</h1></div>
+    <div class="syncp" id="syncp" aria-live="polite"></div>
+  </div>
+</section>
+<div class="wrapn">
+  <nav class="nav" aria-label="Notebooks">
+    <h2>Labels</h2>
+    <div class="ls" id="ls"></div>
+    <form id="newl"><input type="text" id="newli" placeholder="New label" aria-label="New label" maxlength="60"><button type="submit">Add</button></form>
+  </nav>
+  <main>
+    <div class="nhead"><h2 id="title"></h2><div class="ltools" id="ltools"></div></div>
+    <div class="fbar">
+      <input type="search" id="fq" placeholder="Filter by words or notes" aria-label="Filter">
+      <div class="seg" id="kind" role="group" aria-label="Kind"><button data-k="all" class="on">All</button><button data-k="h">Highlights</button><button data-k="p">Saved passages</button></div>
+      <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="lib">Book order</option></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="list"></div>
+    <button class="pill more" id="more" hidden>Show more</button>
+    <section class="box" id="sync"></section>
+    <section class="box">
+      <h3>Back up or move</h3>
+      <p>Save every label, highlight and note to a file, or read one back in. Reading a file merges it with what is here.</p>
+      <div class="row"><button class="pillb" id="exp">Export to a file</button><label class="pillb" style="display:inline-flex;align-items:center">Import a file<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="pillb" id="txt">Download as text</button></div>
+    </section>
+  </main>
+</div>
+<footer class="site"><p>Your notebooks are kept in this browser. If you connect GitHub, they are also kept in a private gist in your account, so every device you connect sees the same notebooks.</p></footer>
+<script src="site.js"></script>
+<script src="marks.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(n||0).toLocaleString('en-US');
+const st={l:'all',k:'all',q:'',sort:'new'};let shown=0,cur=[];
+const hasL=(m,id)=>id==='all'?true:id==='none'?!(m.L||[]).some(x=>MK.label(x)):(m.L||[]).includes(id);
+const readHash=()=>{const h=decodeURIComponent(location.hash.slice(1));st.l=h&&(h==='none'||MK.label(h))?h:'all'};
+function renderNav(){const all=MK.list();const labs=MK.labels();
+  const a=(id,name,c,n)=>'<a href="'+(id==='all'?'#':'#'+id)+'" class="'+(st.l===id?'on':'')+'"'+(c?' style="--c:'+c+'"':'')+'>'+(c?'<i></i>':'')+esc(name)+'<span>'+fmt(n)+'</span></a>';
+  $('ls').innerHTML=a('all','All marks',null,all.length)+'<div class="sep"></div>'+labs.map(l=>a(l.id,l.n,MK.labelColor(l),all.filter(m=>(m.L||[]).includes(l.id)).length)).join('')
+    +(labs.length?'<div class="sep"></div>':'')+a('none','No label',null,all.filter(m=>hasL(m,'none')).length)}
+function renderHead(){const l=st.l!=='all'&&st.l!=='none'?MK.label(st.l):null;
+  $('title').innerHTML=l?'<i style="--c:'+MK.labelColor(l)+'"></i>'+esc(l.n):st.l==='none'?'No label':'All marks';
+  document.title=(l?l.n:st.l==='none'?'No label':'Notebooks')+' · Church Fathers Study Index';
+  $('ltools').innerHTML=l?'<button class="pillb" id="ren">Rename</button><span class="sw" role="group" aria-label="Color">'+MK.COLORS.map((c,i)=>'<button type="button" style="--c:'+c[1]+'" data-c="'+i+'" class="'+(l.c===i?'on':'')+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>').join('')+'</span><button class="pillb" id="dell">Delete label</button>':'';
+  if(l){$('ren').onclick=()=>{const n=prompt('Rename this label',l.n);if(n&&n.trim())MK.updateLabel(l.id,{n:n.trim()})};
+    $('ltools').querySelectorAll('.sw button').forEach(b=>b.onclick=()=>MK.updateLabel(l.id,{c:+b.dataset.c}));
+    $('dell').onclick=()=>{const n=MK.list().filter(m=>(m.L||[]).includes(l.id)).length;if(!confirm('Delete the label “'+l.n+'”?'+(n?' Its '+n+' marks stay in your notebooks without it.':'')))return;MK.removeLabel(l.id);location.hash=''}}}
+function filtered(){const q=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let xs=MK.list().filter(m=>hasL(m,st.l)&&(st.k==='all'||m.k===st.k)&&(!q.length||q.every(w=>((m.x||'')+' '+(m.note||'')+' '+(m.w||'')+' '+(m.m||'')+' '+((m.r&&(m.r.w+' '+m.r.k+' '+m.r.h))||'')+' '+MK.labelNames(m)).toLowerCase().includes(w))));
+  const vo=m=>m.s==='lib'?m.vol+'/'+String(m.sec).padStart(5,'0')+'/'+String((m.P&&m.P[0]&&m.P[0].l)||0).padStart(5,'0'):(m.r?m.r.v+'/'+String(parseInt(m.r.pg)||0).padStart(5,'0'):'');
+  if(st.sort==='new')xs.sort((a,b)=>b.c-a.c);else if(st.sort==='old')xs.sort((a,b)=>a.c-b.c);else xs.sort((a,b)=>vo(a).localeCompare(vo(b)));
+  return xs}
+function card(m){const w=MK.whereOf(m),ls=(m.L||[]).map(id=>MK.label(id)).filter(Boolean);const r=m.r||{};
+  const read=m.s==='lib'?MK.linkFor(m):'read.html#'+r.v+(r.pg?'/p'+encodeURIComponent(String(r.pg).split(/[-–,]/)[0].trim()):'')+'/'+r.id;
+  return '<article class="mk" data-id="'+m.id+'"><div class="who"><b>'+esc(w.who)+'</b><span class="meta">'+esc(w.meta)+'</span><span class="kind">'+(m.k==='p'?'Saved passage':'Highlight')+'</span></div>'
+    +(m.k==='p'&&r.h?'<p class="sum">'+esc(r.h)+'</p>':'')
+    +'<blockquote style="--c:'+MK.colorOf(m)+'">'+esc(m.k==='p'?'“'+(m.x||'')+'”':m.x||'')+'</blockquote>'
+    +(m.note?'<p class="note">'+esc(m.note)+'</p>':'')
+    +(ls.length?'<div class="lbs">'+ls.map(l=>'<a class="lb" href="#'+l.id+'" style="--c:'+MK.labelColor(l)+'"><i></i>'+esc(l.n)+'</a>').join('')+'</div>':'')
+    +'<div class="acts"><button data-ed="'+m.id+'">Labels and note</button><a href="'+esc(read)+'">Read it in context</a>'+(m.s==='pas'?'<a href="'+esc(MK.linkFor(m))+'">In the topic index</a>':'')+'<button data-del="'+m.id+'">Remove</button></div></article>'}
+function render(reset){if(reset){cur=filtered();shown=0;$('list').innerHTML=''}
+  const next=cur.slice(shown,shown+40);shown+=next.length;$('list').insertAdjacentHTML('beforeend',next.map(card).join(''));
+  const total=MK.list().length;
+  if(!cur.length)$('list').innerHTML='<p class="empty">'+(total?'Nothing here matches. Clear the filter or pick another label.':'Nothing marked yet. Select words while you read in the <a href="read.html">Library</a>, in a quote on a <a href="index.html">topic page</a> or in <a href="scripture.html">Scripture</a> results, and press Highlight. Press Save on any passage to keep the whole thing. Give them labels to sort them into notebooks.')+'</p>';
+  $('count').textContent=cur.length?'Showing '+fmt(shown)+' of '+fmt(cur.length)+(cur.length===1?' mark':' marks'):'';
+  $('more').hidden=shown>=cur.length;$('more').textContent='Show '+Math.min(40,cur.length-shown)+' more'}
+function all(){readHash();renderNav();renderHead();render(true)}
+/* sync */
+const ago=t=>{if(!t)return 'not yet';const s=Math.round((Date.now()-t)/1000);if(s<60)return 'just now';const m=Math.round(s/60);if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' hr ago';return new Date(t).toLocaleDateString()};
+function renderSync(){const S=MK.sync.state();
+  $('syncp').innerHTML=S.on?'<span class="st"><span class="dot '+(S.busy?'busy':S.err?'err':'ok')+'"></span>'+(S.busy?'Syncing…':S.err?'Sync problem: see below':'Synced with GitHub'+(S.login?' as '+esc(S.login):'')+', '+ago(S.at))+'</span>'
+    :'<span class="st"><span class="dot"></span>Only in this browser.</span> <a href="#sync">Set up sync</a> to see your notebooks on every device.';
+  const tokUrl='https://github.com/settings/tokens/new?scopes=gist&description='+encodeURIComponent('Church Fathers notebooks');
+  $('sync').innerHTML=S.on
+    ?'<h3>Sync</h3><p>Your notebooks sync to a private gist in the GitHub account <b>'+esc(S.login||'')+'</b>'+(S.gist?' (<a href="https://gist.github.com/'+esc(S.login)+'/'+esc(S.gist)+'" target="_blank" rel="noopener">see the gist</a>)':'')+'. Changes go up a few seconds after you make them, and other devices pick them up when you open a page.</p>'
+      +(S.err?'<p class="err">'+esc(S.err)+'</p>':'')+'<p class="fine">Last synced '+ago(S.at)+'.</p>'
+      +'<div class="row"><button class="pillb" id="snow">Sync now</button><button class="pillb" id="sdis">Stop syncing on this device</button></div>'
+    :'<h3>Sync across your devices</h3><p>Your notebooks can live in a private gist in your GitHub account, so your phone and computer share them. Set it up once on each device:</p>'
+      +'<ol><li><a href="'+tokUrl+'" target="_blank" rel="noopener">Make a GitHub token</a> with only the <b>gist</b> box checked. Pick an expiration, press Generate token, and copy it.</li><li>Paste it here and press Connect. On your other devices, paste the same token.</li></ol>'
+      +'<form id="sform"><input type="password" id="stok" placeholder="Paste your GitHub token" aria-label="GitHub token" autocomplete="off" spellcheck="false"><button class="pillb" type="submit">Connect</button></form>'
+      +'<p class="fine">The token stays in this browser and can only read and write your gists. If you stop syncing, your notebooks stay here.</p><p class="err" id="serr"></p>';
+  if(S.on){$('snow').onclick=()=>MK.sync.now();$('sdis').onclick=()=>{if(confirm('Stop syncing on this device? Your notebooks stay in this browser and in your gist.'))MK.sync.disconnect()}}
+  else $('sform').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Connecting…';$('serr').textContent='';
+    try{await MK.sync.connect($('stok').value);MK.toast('Connected. Your notebooks are syncing.')}catch(err){$('serr').textContent=err.message||String(err);b.disabled=false;b.textContent='Connect'}}}
+/* events */
+$('newl').addEventListener('submit',e=>{e.preventDefault();const l=MK.addLabel($('newli').value);if(!l)return;$('newli').value='';location.hash=l.id});
+$('fq').addEventListener('input',()=>{st.q=$('fq').value.trim();render(true)});
+$('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.k=b.dataset.k;[...$('kind').children].forEach(x=>x.classList.toggle('on',x===b));render(true)});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;render(true)});
+$('more').addEventListener('click',()=>render(false));
+$('list').addEventListener('click',e=>{const ed=e.target.closest('button[data-ed]');if(ed){MK.edit(ed.dataset.ed,ed);return}
+  const del=e.target.closest('button[data-del]');if(del){const m=MK.get(del.dataset.del);if(!m)return;if(!confirm(m.k==='p'?'Remove this saved passage and its note?':'Remove this highlight and its note?'))return;MK.remove(m.id);MK.toast('Removed')}});
+const stamp=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const saveFile=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('exp').addEventListener('click',()=>saveFile('church-fathers-notebooks-'+stamp()+'.json',JSON.stringify(MK.exportData(),null,1),'application/json'));
+$('imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const r=MK.importData(JSON.parse(await f.text()));MK.toast(r.add||r.upd?'Imported: '+r.add+' new'+(r.upd?', '+r.upd+' notes merged':''):'Nothing new in that file')}catch(err){MK.toast(err.message||'That file could not be read')}e.target.value=''});
+$('txt').addEventListener('click',()=>{const base=location.href.replace(/notebooks\.html.*$/,'');const xs=filtered();if(!xs.length){MK.toast('Nothing to download here');return}
+  const t=xs.map(m=>{const w=MK.whereOf(m);return [w.who+(w.meta?', '+w.meta:''),'“'+(m.x||'')+'”',m.note?'Note: '+m.note:'',MK.labelNames(m)?'Labels: '+MK.labelNames(m):'',base+MK.linkFor(m)].filter(Boolean).join('\n')}).join('\n\n');
+  saveFile('church-fathers-notebooks-'+stamp()+'.txt','Church Fathers notebooks'+(st.l!=='all'?': '+$('title').textContent:'')+'\n\n'+t+'\n','text/plain')});
+window.addEventListener('hashchange',all);
+MK.on(why=>{if(why==='view')return;renderNav();renderHead();const keep=shown;render(true);while(shown<Math.min(keep,cur.length))render(false)});
+MK.sync.on(renderSync);
+all();renderSync();
+}
+</script>
+</body>
+</html>

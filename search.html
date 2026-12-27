@@ -97,7 +97,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
   <nav class="links" aria-label="Site">
     <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
-  <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
 </header>
 <section class="band">
@@ -147,6 +147,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 <div class="toast" id="toast" role="status"></div>
 <script src="site.js"></script>
 <script src="search-engine.js"></script>
+<script src="marks.js"></script>
 <script>
 {
 const E=window.CFSEngine;
@@ -268,7 +269,7 @@ async function libItems(batch){const re=E.markRe(Q);
     const href='read.html#'+m.vol+'/s'+m.sec+'/l'+m.ln+'/q='+encodeURIComponent(st.q);
     return '<article class="hit"><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span></div><p class="snip">'+snippet(raw,re)+'</p><div class="acts"><a class="rd" href="'+href+'">Read it in context</a>'+ti+'</div></article>'})}
 
-let SAVED=LS.get('cfi-saved',[]);const isSaved=id=>SAVED.some(s=>s.r&&s.r.id===id);
+const isSaved=id=>!!MK.savedPassage(id);
 async function passItems(batch){const re=E.markRe(Q);const shards=[...new Set(batch.map(([n])=>Math.floor(n/M.PR)))];
   await Promise.all(shards.map(k=>E.get('pr/'+k)));
   return batch.map(([n])=>{const r=window.CFS['pr/'+Math.floor(n/M.PR)][n%M.PR];if(!r)return '';
@@ -290,9 +291,7 @@ $('sort').addEventListener('change',e=>{st.s=e.target.value;apply()});
 $('more').addEventListener('click',()=>page());
 $('count').addEventListener('click',e=>{if(e.target.id==='other'){e.preventDefault();st.t=st.t==='l'?'p':'l';st.c='all';st.b='';apply()}});
 $('res').addEventListener('click',e=>{const b=e.target.closest('button[data-save]');if(!b)return;const n=+b.dataset.save;const r=window.CFS['pr/'+Math.floor(n/M.PR)][n%M.PR];
-  SAVED=LS.get('cfi-saved',[]);const i=SAVED.findIndex(s=>s.r&&s.r.id===r.id);
-  if(i>=0){SAVED.splice(i,1);toast('Removed from study list')}else{SAVED.push({r,t:(r.t||[])[0]||'',n:'',at:Date.now()});toast('Saved to study list')}
-  LS.set('cfi-saved',SAVED);const on=i<0;b.textContent=on?'★ Saved':'Save';b.setAttribute('aria-pressed',on);const m=$('msc');if(m)m.textContent=SAVED.length?' ('+fmt(SAVED.length)+')':''});
+  const m=MK.togglePassage(r,(r.t||[])[0]||'');const on=!!m;b.textContent=on?'★ Saved':'Save';b.setAttribute('aria-pressed',on);if(m)MK.edit(m.id,b);else toast('Removed from your notebooks')});
 const fromHash=()=>{const h=readHash();const changed=h.q!==st.q;Object.assign(st,h);$('sq').value=st.q;if(changed||!R.l)search();else apply()};
 window.addEventListener('hashchange',fromHash);
 fromHash();if(!st.q)$('sq').focus();

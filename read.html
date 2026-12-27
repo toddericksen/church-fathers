@@ -38,7 +38,7 @@ body{font-size:16px;line-height:1.55}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;max-width:1260px;margin:0 auto;gap:0 20px}
 .wrap.solo{grid-template-columns:minmax(0,1fr);max-width:1100px}
 main{padding:22px max(3vw,16px) 70px}
-aside{position:sticky;top:var(--barh);align-self:start;max-height:calc(100vh - var(--barh));overflow-y:auto;padding:22px 16px 40px 4px;overscroll-behavior:contain}
+aside.side{position:sticky;top:var(--barh);align-self:start;max-height:calc(100vh - var(--barh));overflow-y:auto;padding:22px 16px 40px 4px;overscroll-behavior:contain}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:8}
 /* section head */
 .shead{max-width:calc(70ch + 76px);padding-left:76px;margin-bottom:8px}
@@ -78,6 +78,7 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 .fr{font:600 11.5px/1 var(--serif);vertical-align:.55em;color:var(--mut);border:0;background:none;padding:2px 2px;margin:0 1px;cursor:pointer;border-radius:3px}
 .fr:hover,.fr[aria-expanded=true]{color:var(--lap);background:var(--lapbg)}
 .fr.ftgt{color:var(--accink);background:var(--acc)}
+.fnb a.cref{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}.fnb a.cref:hover{color:var(--acc)}
 .fnb{display:block;font-style:normal;margin:.35em 0 .8em;padding:10px 14px;background:var(--panel);border-radius:6px;font:400 15.5px/1.55 var(--serif);color:var(--ink);text-indent:0}
 .fnb .fnn{font-weight:600;color:var(--mut);margin-right:6px}
 .snav{display:flex;justify-content:space-between;gap:12px;max-width:calc(70ch + 76px);padding-left:76px;margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
@@ -162,8 +163,8 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 .toc .d1{padding-left:24px}.toc .d2,.toc .d3,.toc .d4{padding-left:40px}
 @media(max-width:1099px){
   .wrap,.wrap.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
-  aside{position:fixed;top:0;right:0;bottom:0;max-height:none;width:min(380px,90vw);background:var(--bg);border-left:1px solid var(--rule);z-index:9;padding:16px 14px 30px;transform:translateX(105%);transition:transform .18s ease;visibility:hidden}
-  aside.open{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+  aside.side{position:fixed;top:0;right:0;bottom:0;max-height:none;width:min(380px,90vw);background:var(--bg);border-left:1px solid var(--rule);z-index:9;padding:16px 14px 30px;transform:translateX(105%);transition:transform .18s ease;visibility:hidden}
+  aside.side.open{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
   .side .close{display:inline-flex;float:right;margin:-4px 0 6px 8px}
   #plist{display:inline-flex}
 }
@@ -196,6 +197,28 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
   .toc .t1{font-size:22px}
   .lib>h2:first-child{font-size:40px}
 }
+
+.mkp{position:fixed;top:0;right:0;bottom:0;z-index:58;width:min(390px,100vw);overflow:auto;background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 40px rgba(0,0,0,.12);padding:16px 18px 30px}
+.mkh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mkh h3{font:400 24px/1.2 var(--disp);letter-spacing:.03em;margin:0}
+.mks{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:14px 0 6px}
+.mks button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:15px;color:var(--ink)}
+.mks button.on{background:var(--acc);color:var(--accink)}
+.mksh{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);margin:6px 0 10px;cursor:pointer}
+.mksh input{width:18px;height:18px;accent-color:var(--acc)}
+.mkcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.mkc{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;color:var(--ink)}
+.mkc i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mkc b{font-weight:400;font-size:13px;color:var(--mut)}
+.mkc.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}.mkc.on b{color:inherit}
+.mkl h4{font:400 13px/1.3 var(--caps);letter-spacing:.1em;color:var(--acc);margin:16px 0 6px}
+.mki{display:block;padding:10px 0 10px 12px;border-left:4px solid var(--c);margin:0 0 8px;text-decoration:none;color:var(--ink)}
+.mki:hover .mkx{color:var(--acc)}
+.mkx{display:block;font-size:16px;line-height:1.5}
+.mkn{display:block;font-size:15px;line-height:1.45;color:var(--ink2);margin-top:4px;font-style:italic}
+.mkm{display:block;font-size:13.5px;line-height:1.4;color:var(--mut);margin-top:4px}
+.mke{color:var(--mut);font-size:15.5px;line-height:1.5}
+.mkf{margin:18px 0 0;font-size:15px}.mkf a{color:var(--acc)}
 @media print{.bar,aside,.snav,.panel,footer,.pn{display:none!important}.wrap{display:block}mark.hl{background:none;box-shadow:none;text-decoration:underline}}
 </style>
 </head>
@@ -205,7 +228,7 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
   <nav class="links" aria-label="Site">
     <a href="index.html" data-nav="topics">Topics</a><a href="#" data-nav="library" aria-current="page">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
-  <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
 </header>
 <div class="bar" id="bar" hidden>
@@ -220,16 +243,20 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
       <form class="box" id="pgf"><input id="pgi" placeholder="Page" aria-label="Go to page in this volume" enterkeyhint="go" autocomplete="off"><button type="submit">Go</button></form>
     </span>
     <button class="btn" id="plist" aria-expanded="false" aria-controls="side">Passages <span class="n" id="pcount">0</span></button>
+    <button class="btn" id="mtog" aria-expanded="false" aria-controls="mkp">Your marks <span class="n" id="mcount">0</span></button>
   </div>
 </div>
 <div class="wrap" id="wrap">
   <main id="main"><p class="msg">Loading</p></main>
   <aside id="side" class="side" aria-label="Indexed passages in this section" hidden></aside>
 </div>
+<aside id="mkp" class="mkp" aria-label="Your marks" hidden></aside>
 <div class="scrim" id="scrim" hidden></div>
 <div class="panel" id="panel" role="dialog" aria-label="Indexed passage" hidden></div>
 <footer class="site"><p>Texts from the Ante-Nicene Fathers (1885) and the Nicene and Post-Nicene Fathers, Series 1 and 2 (1886 to 1900), the public-domain editions transcribed by the Christian Classics Ethereal Library. Page numbers are the printed pages of those volumes. The other early Christian texts are public-domain translations, with page numbers where the text has them. Tinted passages are in the <a href="index.html">topic index</a>; their summaries are study aids written for the index, not part of the ancient text.</p></footer>
 <script src="site.js"></script>
+<script src="refs.js"></script>
+<script src="marks.js"></script>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -346,7 +373,7 @@ async function readView(r){
     if(r.id!=null)note=(note?note+' ':'')+'That passage is not marked in this volume.'}
   if(sec==null||sec<0||sec>=t.s.length)sec=0;
   if(r.head!=null)target={head:r.head};
-  if(r.line!=null)target={line:r.line,q:r.q||'',fn:r.fn||''};
+  if(r.line!=null)target={line:r.line,q:r.q||'',fn:r.fn||'',mk:r.mk||''};
   await openSection(r.vol,sec,target,t);
   if(note)toast(note)}
 async function openSection(vol,sec,target,t){
@@ -360,6 +387,9 @@ async function openSection(vol,sec,target,t){
   requestAnimationFrame(()=>go(target))}
 function go(target){
   if(!target){window.scrollTo(0,0);return}
+  if(target.mk){const m=MK.get(target.mk);if(m&&!MK.visible(m))MK.setView({label:'all',show:true});
+    const sps=document.querySelectorAll('#text span.um[data-m="'+CSS.escape(target.mk)+'"]');
+    if(sps.length){const r=sps[0].getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*0.3)});sps.forEach(x=>{x.classList.remove('flash');void x.offsetWidth;x.classList.add('flash')});return}}
   if(target.line!=null){const bl=[...document.querySelectorAll('#text [data-l]')];let el=null;for(const b of bl){if(+b.dataset.l<=target.line)el=b;else break}
     if(el){if(target.fn){const fr=$('text').querySelector('.fr[data-f="'+CSS.escape(target.fn)+'"]');
         if(fr){if(fr.getAttribute('aria-expanded')!=='true')toggleNote(fr);fr.classList.add('ftgt');const r=fr.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*0.3)});return}}
@@ -385,6 +415,7 @@ function renderSection(){const {vol,sec,d,toc:t}=cur;const L=LIB.vols[VI[vol]];
   const pv=sec>0?{s:sec-1,v:vol}:prevVol(vol),nx=sec<t.s.length-1?{s:sec+1,v:vol}:nextVol(vol);
   const navA=(o,cls,lbl)=>o?'<a class="'+cls+'" href="#'+o.v+'/s'+o.s+'"><small>'+lbl+(o.v!==vol?' · '+esc(volName(o.v)):'')+'</small><span>'+esc(o.v===vol?secTitle(t,o.s):(o.s===0?LIB.vols[VI[o.v]].n:'Last section'))+'</span></a>':'<span></span>';
   $('main').innerHTML=head+'<article class="text" id="text" lang="en">'+html+'</article><nav class="snav" aria-label="Sections">'+navA(pv,'pv','Previous')+navA(nx,'nx','Next')+'</nav>';
+  paintMarks();
   $('prev').disabled=!pv;$('next').disabled=!nx;cur.pv=pv;cur.nx=nx;
   $('pcount').textContent=n;
   $('side').innerHTML='<button class="btn close" id="sclose">Close</button><h3>In this section</h3><p class="sub">'+(n?plural(n,'indexed passage')+(nOn?', '+fmt(nOn)+' on point':''):'')+'</p>'
@@ -455,7 +486,7 @@ function table(x,rows,R,page,fref){const cells=([a,b])=>{const out=[];let s=a;if
   rows.forEach((r,ri)=>{if(isSep(r))return;const cs=cells(r);if(cs.every(([a,b])=>!x.slice(a,b).trim()))return;
     const tag=hasHead&&ri===0?'th':'td';h+='<tr>'+cs.map(([a,b])=>{while(a<b&&x.charCodeAt(a)===32)a++;while(b>a&&x.charCodeAt(b-1)===32)b--;return '<'+tag+'>'+inline(x,a,b,R,page,fref)+'</'+tag+'>'}).join('')+'</tr>'});
   return h+'</table></div>'}
-function noteHTML(k){const F=cur.d.f||{},s=F[k]||'';const plain=(a,b)=>esc(s.slice(a,b));
+function noteHTML(k){const F=cur.d.f||{},s=F[k]||'';const plain=(a,b)=>window.CFRefs?CFRefs.linkRefs(s.slice(a,b)):esc(s.slice(a,b));
   const pg=l=>'p. '+esc(l);const fr=()=>'';
   return inline(s,0,s.length,plain,pg,fr)}
 
@@ -577,10 +608,59 @@ function parse(){let h=decodeURIComponent(location.hash.replace(/^#/,'')).trim()
   const parts=h.split('/');const vol=normVol(parts[0]);if(!vol)return {view:'lib',bad:parts[0]};
   const r={view:'vol',vol};let m;
   for(const p of parts.slice(1)){if(!p)continue;
-    if((m=/^s(\d+)$/i.exec(p)))r.sec=+m[1];else if((m=/^h(\d+)$/i.exec(p)))r.head=+m[1];else if((m=/^l(\d+)$/i.exec(p)))r.line=+m[1];else if((m=/^f(\d+)$/i.exec(p)))r.fn=m[1];else if(/^\d+$/.test(p))r.id=+p;else if((m=/^p\.?(.+)$/i.exec(p)))r.page=m[1]}
+    if((m=/^s(\d+)$/i.exec(p)))r.sec=+m[1];else if((m=/^h(\d+)$/i.exec(p)))r.head=+m[1];else if((m=/^l(\d+)$/i.exec(p)))r.line=+m[1];else if((m=/^f(\d+)$/i.exec(p)))r.fn=m[1];else if((m=/^m([a-z0-9]+)$/i.exec(p)))r.mk=m[1];else if(/^\d+$/.test(p))r.id=+p;else if((m=/^p\.?(.+)$/i.exec(p)))r.page=m[1]}
   if(sq)r.q=sq;if(r.page!=null||r.sec!=null||r.id!=null)r.view='read';return r}
 async function route(){const r=parse();closePanel();
   if(r.view==='lib')return libView(r.bad);if(r.view==='vol')return volView(r.vol);return readView(r)}
+
+/* ---------- your marks: select words to highlight them; the panel filters highlights by label */
+const MSKIP='.pn,.fr,.pg,.fnb';
+const blockAt=l=>{let el=null;for(const b of document.querySelectorAll('#text [data-l]')){if(+b.dataset.l<=l)el=b;else break}return el};
+function markWhere(line){const {vol,sec,toc:t,d}=cur,L=LIB.vols[VI[vol]],OB=L.c==='o';const k0=d.h0!=null?d.h0:-1;
+  const path=(k0>=0?ancestors(t,k0).concat([k0]):[]).map(k=>tidy(t.h[k][1])).filter(x=>x&&x.toLowerCase()!==L.n.toLowerCase());
+  let pg='';const b=blockAt(line);if(b){for(const p of document.querySelectorAll('#text .pg')){if(b.contains(p)||(p.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING))pg=p.dataset.pg;else break}}
+  if(!pg){for(let k=sec-1;k>=0&&!pg;k--){const ps=t.pg[k];if(ps&&ps.length)pg=ps[ps.length-1]}if(!pg&&(t.pg[sec]||[]).length)pg=t.pg[sec][0]}
+  const who=OB?(L.w&&L.w!=='Various'?L.w:L.n):(path[0]||volName(vol));
+  return {w:who,m:(OB?[L.n].concat(path.slice(-2)):[volName(vol)].concat(path.slice(1).slice(-2))).filter(Boolean).join(' · ')+(pg?' · p. '+pg:'')}}
+MK.selectable('#text',(range,el)=>{if(!cur)return null;const parts=MK.capture(range,[...el.querySelectorAll('[data-l]')],MSKIP);if(!parts.length)return null;
+  const wh=markWhere(+parts[0].block.dataset.l);
+  return {s:'lib',vol:cur.vol,sec:cur.sec,P:parts.map(p=>({l:+p.block.dataset.l,q:p.q,n:p.n})),x:parts.map(p=>p.q).join(' '),w:wh.w,m:wh.m}});
+function paintMarks(){const tx=$('text');if(!tx||!cur)return;MK.unpaint(tx);
+  for(const m of MK.list()){if(m.s!=='lib'||m.vol!==cur.vol||m.sec!==cur.sec||!MK.visible(m))continue;
+    for(const p of m.P||[]){const b=blockAt(p.l);if(b)MK.paint(b,p.q,p.n,m,MSKIP)}}
+  $('mcount').textContent=MK.list().filter(m=>m.s==='lib'&&m.vol===cur.vol).length}
+let mkScope='book';
+const hasLabel=(m,id)=>id==='all'?true:id==='none'?!(m.L||[]).some(x=>MK.label(x)):(m.L||[]).includes(id);
+function renderMk(){const p=$('mkp');if(p.hidden||!cur)return;const V=MK.view();
+  const pool=MK.list().filter(m=>m.s==='lib'&&(mkScope==='all'||m.vol===cur.vol));
+  const labs=MK.labels().filter(l=>pool.some(m=>(m.L||[]).includes(l.id)));
+  const chip=(id,name,c)=>{const n=pool.filter(m=>hasLabel(m,id)).length;return '<button type="button" class="mkc'+(V.label===id?' on':'')+'" data-v="'+id+'"'+(c?' style="--c:'+c+'"':'')+'>'+(c?'<i></i>':'')+esc(name)+'<b>'+fmt(n)+'</b></button>'};
+  const ord=m=>[VI[m.vol]||0,m.sec,(m.P&&m.P[0]?m.P[0].l:0)];
+  const shown=pool.filter(m=>hasLabel(m,V.label)).sort((a,b)=>{const x=ord(a),y=ord(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
+  const item=m=>{const ls=(m.L||[]).map(id=>MK.label(id)).filter(Boolean);
+    return '<a class="mki" href="#'+m.vol+'/s'+m.sec+'/l'+((m.P&&m.P[0]&&m.P[0].l)||0)+'/m'+m.id+'" style="--c:'+MK.colorOf(m)+'"><span class="mkx">'+esc((m.x||'').slice(0,220))+((m.x||'').length>220?'…':'')+'</span>'
+      +(m.note?'<span class="mkn">'+esc(m.note.slice(0,160))+'</span>':'')
+      +'<span class="mkm">'+esc(mkScope==='all'?(m.w?m.w+' · ':'')+m.m:m.m)+(ls.length?' · '+ls.map(l=>esc(l.n)).join(', '):'')+'</span></a>'};
+  let list='';
+  if(mkScope==='book'){const here=shown.filter(m=>m.sec===cur.sec),else_=shown.filter(m=>m.sec!==cur.sec);
+    if(here.length)list+='<h4>In this section</h4>'+here.map(item).join('');if(else_.length)list+='<h4>Elsewhere in '+esc(volName(cur.vol)||'this book')+'</h4>'+else_.map(item).join('')}
+  else{let lastV='';shown.forEach(m=>{if(m.vol!==lastV){list+='<h4>'+esc(volName(m.vol)||(LIB.vols[VI[m.vol]]||{}).n||m.vol)+'</h4>';lastV=m.vol}list+=item(m)})}
+  p.innerHTML='<div class="mkh"><h3>Your marks</h3><button class="btn" id="mkclose">Close</button></div>'
+    +'<div class="mks" role="group" aria-label="Which marks"><button type="button" data-s="book" class="'+(mkScope==='book'?'on':'')+'">This book</button><button type="button" data-s="all" class="'+(mkScope==='all'?'on':'')+'">All books</button></div>'
+    +'<label class="mksh"><input type="checkbox" id="mkshow"'+(V.show?' checked':'')+'> Show highlights in the text</label>'
+    +(pool.length?'<div class="mkcs">'+chip('all','All')+labs.map(l=>chip(l.id,l.n,MK.labelColor(l))).join('')+(pool.some(m=>hasLabel(m,'none'))?chip('none','No label'):'')+'</div>':'')
+    +(shown.length?'<div class="mkl">'+list+'</div>':'<p class="mke">'+(pool.length?'No marks with this label here.':'Select any words in the text and press Highlight. Your highlights, labels and notes show up here.')+'</p>')
+    +'<p class="mkf"><a href="notebooks.html'+(V.label!=='all'&&V.label!=='none'?'#'+V.label:'')+'">Open your notebooks</a></p>';
+  $('mkclose').onclick=closeMk;
+  p.querySelectorAll('.mks button').forEach(b=>b.onclick=()=>{mkScope=b.dataset.s;renderMk()});
+  p.querySelectorAll('.mkc').forEach(b=>b.onclick=()=>MK.setView({label:b.dataset.v,show:true}));
+  $('mkshow').onchange=e=>MK.setView({show:e.target.checked});
+  p.querySelectorAll('.mki').forEach(a=>a.addEventListener('click',()=>{if(phone())closeMk()}))}
+function openMk(){$('mkp').hidden=false;$('mtog').setAttribute('aria-expanded','true');renderMk()}
+function closeMk(){$('mkp').hidden=true;$('mtog').setAttribute('aria-expanded','false')}
+$('mtog').addEventListener('click',()=>$('mkp').hidden?openMk():closeMk());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mkp').hidden&&!document.querySelector('.mk-ed'))closeMk()});
+MK.on(()=>{if(cur&&$('text'))paintMarks();renderMk()});
 window.addEventListener('hashchange',route);
 (async()=>{try{LIB=await load('lib')}catch(e){$('main').innerHTML='<p class="msg">The reader data is missing. Run <code>python3 build_reader.py</code> in the site folder, then reload this page.</p>';return}
   LIB.vols.forEach((v,i)=>VI[v.v]=i);route()})();
