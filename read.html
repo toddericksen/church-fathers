@@ -77,6 +77,7 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 .pn.focus{outline:3px solid color-mix(in srgb,var(--lap) 35%,transparent);outline-offset:1px}
 .fr{font:600 11.5px/1 var(--serif);vertical-align:.55em;color:var(--mut);border:0;background:none;padding:2px 2px;margin:0 1px;cursor:pointer;border-radius:3px}
 .fr:hover,.fr[aria-expanded=true]{color:var(--lap);background:var(--lapbg)}
+.fr.ftgt{color:var(--accink);background:var(--acc)}
 .fnb{display:block;font-style:normal;margin:.35em 0 .8em;padding:10px 14px;background:var(--panel);border-radius:6px;font:400 15.5px/1.55 var(--serif);color:var(--ink);text-indent:0}
 .fnb .fnn{font-weight:600;color:var(--mut);margin-right:6px}
 .snav{display:flex;justify-content:space-between;gap:12px;max-width:calc(70ch + 76px);padding-left:76px;margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
@@ -202,7 +203,7 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 <header class="top">
   <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
   <nav class="links" aria-label="Site">
-    <a href="index.html" data-nav="topics">Topics</a><a href="#" data-nav="library" aria-current="page">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="start.html" data-nav="start">Start here</a>
+    <a href="index.html" data-nav="topics">Topics</a><a href="#" data-nav="library" aria-current="page">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
   <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
@@ -345,7 +346,7 @@ async function readView(r){
     if(r.id!=null)note=(note?note+' ':'')+'That passage is not marked in this volume.'}
   if(sec==null||sec<0||sec>=t.s.length)sec=0;
   if(r.head!=null)target={head:r.head};
-  if(r.line!=null)target={line:r.line,q:r.q||''};
+  if(r.line!=null)target={line:r.line,q:r.q||'',fn:r.fn||''};
   await openSection(r.vol,sec,target,t);
   if(note)toast(note)}
 async function openSection(vol,sec,target,t){
@@ -360,7 +361,9 @@ async function openSection(vol,sec,target,t){
 function go(target){
   if(!target){window.scrollTo(0,0);return}
   if(target.line!=null){const bl=[...document.querySelectorAll('#text [data-l]')];let el=null;for(const b of bl){if(+b.dataset.l<=target.line)el=b;else break}
-    if(el){if(target.q)markSearch(target.q,el);else{el.scrollIntoView({block:'center'})}return}}
+    if(el){if(target.fn){const fr=$('text').querySelector('.fr[data-f="'+CSS.escape(target.fn)+'"]');
+        if(fr){if(fr.getAttribute('aria-expanded')!=='true')toggleNote(fr);fr.classList.add('ftgt');const r=fr.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*0.3)});return}}
+      if(target.q)markSearch(target.q,el);else{el.scrollIntoView({block:'center'})}return}}
   if(target.id!=null){const i=cur.P.findIndex(e=>e[0]===target.id);if(i>=0){focusPassage(i,true,false);return}}
   if(target.page!=null){const el=document.querySelector('.pg[data-pg="'+CSS.escape(target.page)+'"]');document.querySelectorAll('.pg.tgt').forEach(x=>x.classList.remove('tgt'));
     if(el){el.classList.add('tgt');el.scrollIntoView({block:'start'});return}}
@@ -574,7 +577,7 @@ function parse(){let h=decodeURIComponent(location.hash.replace(/^#/,'')).trim()
   const parts=h.split('/');const vol=normVol(parts[0]);if(!vol)return {view:'lib',bad:parts[0]};
   const r={view:'vol',vol};let m;
   for(const p of parts.slice(1)){if(!p)continue;
-    if((m=/^s(\d+)$/i.exec(p)))r.sec=+m[1];else if((m=/^h(\d+)$/i.exec(p)))r.head=+m[1];else if((m=/^l(\d+)$/i.exec(p)))r.line=+m[1];else if(/^\d+$/.test(p))r.id=+p;else if((m=/^p\.?(.+)$/i.exec(p)))r.page=m[1]}
+    if((m=/^s(\d+)$/i.exec(p)))r.sec=+m[1];else if((m=/^h(\d+)$/i.exec(p)))r.head=+m[1];else if((m=/^l(\d+)$/i.exec(p)))r.line=+m[1];else if((m=/^f(\d+)$/i.exec(p)))r.fn=m[1];else if(/^\d+$/.test(p))r.id=+p;else if((m=/^p\.?(.+)$/i.exec(p)))r.page=m[1]}
   if(sq)r.q=sq;if(r.page!=null||r.sec!=null||r.id!=null)r.view='read';return r}
 async function route(){const r=parse();closePanel();
   if(r.view==='lib')return libView(r.bad);if(r.view==='vol')return volView(r.vol);return readView(r)}

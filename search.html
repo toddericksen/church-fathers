@@ -64,7 +64,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 .acts a.rd,.acts .also a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .acts .also{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px;color:var(--mut)}
 .acts a.ti{color:var(--olive);gap:8px;max-width:100%}
-.acts a.ti span{font:400 13px/1.55 var(--caps);letter-spacing:.07em;padding:0 9px;border-radius:999px;border:1px solid var(--oline);white-space:nowrap}
+.acts a.ti span{flex:none;font:400 13px/1.55 var(--caps);letter-spacing:.07em;padding:0 9px;border-radius:999px;border:1px solid var(--oline);white-space:nowrap}
 .acts a.ti em{font-style:normal;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acts a.ti:hover em{color:var(--acc)}
 .more{display:flex;margin:22px auto 0}
@@ -95,7 +95,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 <header class="top">
   <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
   <nav class="links" aria-label="Site">
-    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="start.html" data-nav="start">Start here</a>
+    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
   </nav>
   <a href="index.html#saved" class="sl" data-nav="saved">Study list<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
@@ -202,7 +202,17 @@ async function search(){const my=++token;
   const notes=[];if(Q.ignored.length)notes.push('Skipped common words: '+Q.ignored.join(', ')+'.');
   const pre=Q.must.filter(c=>c.type==='prefix'&&c.more>0);pre.forEach(c=>notes.push(c.p+'* matched more words than shown here; only the 60 most common are included.'));
   $('note').textContent=notes.join(' ');
+  verseHint(st.q);
   apply()}
+/* a query that looks like a Bible reference also gets a link to the scripture lookup */
+async function verseHint(q){const m=/^\s*((?:[123]\s?)?[A-Za-z][A-Za-z .]*?)\.?\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?\s*$/.exec(q);if(!m)return;
+  try{window.CFX=window.CFX||{};if(!window.CFX.i)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='sx/i.js';s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)})}catch(e){return}
+  const I=window.CFX.i;let b=m[1].toLowerCase().replace(/\./g,'').replace(/\s+/g,' ').trim().replace(/^([123])\s?/,'$1 ');
+  let bk=I.alias[b]||I.alias[b.replace(/ /g,'')]||(b.length>=3?(I.books.find(x=>x[0].toLowerCase().startsWith(b))||[])[0]:null);if(!bk)return;
+  const row=I.books.find(x=>x[0]===bk);let ch=+m[2],v=m[3]?+m[3]:0,v2=m[4]?+m[4]:0;if(row[2]===1&&!v){v=ch;ch=1}if(ch>row[2])return;
+  const lab=(bk==='Psalms'?'Psalm':bk)+(row[2]===1?' '+v:' '+ch+(v?':'+v+(v2?'–'+v2:''):''));
+  const href='scripture.html#'+bk.replace(/ /g,'_')+'/'+ch+(v?'/'+v+(v2?'-'+v2:''):'');
+  if(st.q!==q)return;const n=$('note');n.innerHTML=(n.textContent?esc(n.textContent)+' ':'')+'Looking for a verse? <a href="'+href+'">See every place the Library cites '+esc(lab)+'</a>.'}
 
 function apply(){writeHash();const C=st.t,res=R[C];if(!res)return;
   [...$('tabs').children].forEach(b=>{const on=b.dataset.t===C;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.querySelector('i').textContent=(R[b.dataset.t].verify?'≤':'')+fmt(R[b.dataset.t].total)});
