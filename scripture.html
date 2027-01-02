@@ -87,6 +87,8 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 .acts a.ti span{flex:none;font:400 13px/1.55 var(--caps);letter-spacing:.07em;padding:0 9px;border-radius:999px;border:1px solid var(--oline);white-space:nowrap}
 .acts a.ti em{font-style:normal;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acts a.ti:hover em{color:var(--acc)}
+.ins summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:15px;color:var(--ink2)}.ins summary:hover{color:var(--acc)}
+.ins ul{list-style:none;margin:4px 0 2px;padding:10px 16px;background:var(--panel);border-radius:4px}.ins li{margin:6px 0;font-size:16px;line-height:1.5}.ins li a{color:var(--ink);text-decoration:none}.ins li a:hover{color:var(--acc);text-decoration:underline}
 .vs{color:var(--ink2)}
 .more{display:flex;margin:22px auto 0}
 .busy{padding:26px 0;color:var(--mut)}
@@ -115,7 +117,7 @@ mark{background:var(--accsoft);color:inherit;border-radius:2px;padding:0 1px}
 <header class="top">
   <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
   <nav class="links" aria-label="Site">
-    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="#" data-nav="scripture" aria-current="page">Scripture</a><a href="start.html" data-nav="start">Start here</a>
+    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="#" data-nav="scripture" aria-current="page">Scripture</a><a href="cfm.html" data-nav="cfm">Come, Follow Me</a>
   </nav>
   <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
@@ -317,9 +319,16 @@ function around(raw,a,b){// cleaned text with raw[a,b) marked, trimmed to a wind
   return (el1?'<span class="el">… </span>':'')+esc(pre)+(mid.trim()?'<mark>'+esc(mid)+'</mark>':'')+esc(post)+(el2?'<span class="el"> …</span>':'')}
 function lead(raw){let t=squash(clean(raw)).trim();if(t.length<=420)return esc(t);const k=t.lastIndexOf(' ',400);return esc(t.slice(0,k>0?k:400))+'<span class="el"> …</span>'}
 let TOPICS=null;
+/* topic-index passages that fall inside a New Testament homily or section (nt.js) */
+let INSIDE=null;
+async function loadInside(){if(INSIDE||BK[R.ref.b].grp!=='nt')return;try{await load('nt.js');const m=new Map();for(const k in NT.c)for(const r of NT.c[k])if(r[5]&&!m.has(r[3]))m.set(r[3],r);INSIDE=m}catch(e){INSIDE=new Map()}}
+function inside(href){const r=INSIDE&&INSIDE.get(href);if(!r)return '';
+  const li=r[4].map(p=>{const x=NT.p[p];return x?'<li><a href="index.html#'+esc(x[1])+'/'+p+'">'+esc(x[0])+'</a></li>':''}).join('');
+  return '<details class="ins"><summary>'+fmt(r[5])+(r[5]===1?' indexed passage':' indexed passages')+' inside</summary><ul>'+li+(r[5]>r[4].length?'<li>and '+fmt(r[5]-r[4].length)+' more in the Library text</li>':'')+'</ul></details>'}
 async function items(batch){
   const metas=batch.filter(x=>x.c||x.o).map(x=>{const line=x.c?x.c.line:x.o.line;const si=E.secOf(line),[vi,sec,first]=M.secs[si];return {x,line,vi,sec,ln:line-first,vol:M.vols[vi][0]}});
   await Promise.all(metas.map(m=>getToc(m.vol).then(t=>{m.t=t;return rload(m.vol+'/'+m.sec,t.ck?'c'+t.ck[m.sec]:null)}).then(d=>{m.d=d})));
+  if(batch.some(x=>x.c))await loadInside();
   if(!TOPICS){try{TOPICS=(await rload('lib')).topics}catch(e){TOPICS=[]}}
   const byX=new Map(metas.map(m=>[m.x,m]));
   return batch.map(x=>{
@@ -340,7 +349,7 @@ async function items(batch){
       let body='',bl=-1;for(let k=m.ln+1;k<lines.length&&k<m.ln+12;k++){const L=lines[k];if(!L.trim()||/^#{1,6}\s/.test(L))continue;const c=squash(clean(L)).trim();if(c.length<25)continue;body=L;bl=k;break}
       const href='read.html#'+m.vol+'/s'+m.sec+'/h'+x.c.k;
       const da=bl>=0?attrs(m,bl,body,top,metaPlain):'';
-      return '<article class="hit"'+da+'><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span></div><p class="ctitle">'+esc(x.c.title)+'</p>'+(body?'<p class="snip">'+lead(body)+'</p>':'')+'<div class="acts"><a href="'+href+'">Read it</a></div></article>'}
+      return '<article class="hit"'+da+'><div class="who"><b>'+esc(top)+'</b><span class="meta">'+metaL+'</span></div><p class="ctitle">'+esc(x.c.title)+'</p>'+(body?'<p class="snip">'+lead(body)+'</p>':'')+'<div class="acts"><a href="'+href+'">Read it</a></div>'+inside(href)+'</article>'}
     const h=x.o.a;let snip,href,fnote='';
     if(h[1]===1){const mk='[^'+h[2]+']';const at=raw.indexOf(mk);
       if(at>=0){let a=at;const lim=Math.max(0,at-220);for(let k=at-1;k>=lim;k--){const ch=raw[k];if(('.?!'.includes(ch)&&k<at-3&&/\s/.test(raw[k+1]||''))||'“"'.includes(ch)&&k<at-12){a=k+1;break}if(k===lim)a=k}snip=around(raw,a,at)}else snip=lead(raw);

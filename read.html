@@ -126,6 +126,11 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 .lib>h2:first-child{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(38px,5vw,60px)}
 .lib .intro,.vh .intro{color:var(--ink2);max-width:68ch;margin:10px 0 0;font-size:17px}
 .lib h3{font:400 15px/1.3 var(--caps);color:var(--acc);margin:34px 0 12px;letter-spacing:.14em}
+/* the reading path, offered at the top of the Library */
+.lib .rpath{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:20px 0 22px;padding:20px 24px;background:var(--band);border:1px solid var(--rule);border-left:3px solid var(--acc);border-radius:6px}
+.lib .rpath>div{flex:1 1 380px}
+.lib .rpath h3{font:400 24px/1.25 var(--disp);letter-spacing:.02em;color:var(--ink);margin:0 0 4px}
+.lib .rpath p{margin:0;max-width:60ch;font-size:16.5px;line-height:1.55;color:var(--ink2)}
 .goto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px;font-size:15px}
 .goto select{height:40px;border:1px solid var(--rule);border-radius:999px;background:var(--bg) var(--chev) no-repeat right 14px center;padding:0 34px 0 16px;font-size:15px;max-width:100%;appearance:none;-webkit-appearance:none}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -226,7 +231,7 @@ mark.fm.cur{background:var(--hicur);outline:2px solid var(--hicur)}
 <header class="top">
   <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
   <nav class="links" aria-label="Site">
-    <a href="index.html" data-nav="topics">Topics</a><a href="#" data-nav="library" aria-current="page">Library</a><a href="nt.html" data-nav="nt">New Testament</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="start.html" data-nav="start">Start here</a>
+    <a href="index.html" data-nav="topics">Topics</a><a href="#" data-nav="library" aria-current="page">Library</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="cfm.html" data-nav="cfm">Come, Follow Me</a>
   </nav>
   <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
   <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
@@ -322,7 +327,9 @@ function libView(note){setMode('lib');cur=null;document.title='Church Fathers Re
   const card=v=>{const tops=v.tops.filter(t=>!/title pages?\b|^credits|^contents|preface\b/i.test(t[1]));
     return '<article class="vc"><a class="vt" href="#'+v.v+'"><span class="vk">'+esc(volName(v.v))+'</span><b>'+esc(v.n)+'</b></a><p class="vs">'+plural(v.np,'indexed passage')+'</p>'
     +(tops.length?'<p class="vw">'+tops.map(t=>'<a href="#'+v.v+'/s'+t[3]+'/h'+t[0]+'">'+esc(tidy(t[1]))+'</a>'+(t[2]?'&nbsp;<span class="tc" title="'+plural(t[2],'indexed passage')+'">'+fmt(t[2])+'</span>':'')).join('&nbsp;<span class="d">·</span> ')+'</p>':'')+'</article>'};
-  $('main').innerHTML='<div class="lib"><h2>Library</h2><p class="intro">Every work in the Ante-Nicene Fathers and the Nicene and Post-Nicene Fathers, in full. The '+fmt(LIB.total)+' passages in the topic index are tinted where they occur. Tap one to see its summary and topics and to open it in the index.'+(groups.length?' Below them are <a href="#" id="tooth">other early Christian texts</a> in public-domain translations.':'')+'</p>'
+  $('main').innerHTML='<div class="lib"><h2>Library</h2>'
+    +(note?'':'<aside class="rpath"><div><h3>Rather not take on the whole library?</h3><p>Ten works, in a good order, from the Didache to Origen. Each comes with why it matters and a link to the right page.</p></div><a class="pill solid" href="start.html">See the short reading path</a></aside>')
+    +'<p class="intro">Every work in the Ante-Nicene Fathers and the Nicene and Post-Nicene Fathers, in full. The '+fmt(LIB.total)+' passages in the topic index are tinted where they occur. Tap one to see its summary and topics and to open it in the index.'+(groups.length?' Below them are <a href="#" id="tooth">other early Christian texts</a> in public-domain translations.':'')+'</p>'
     +(note?'<p class="intro">There is no volume called “'+esc(note)+'”. Pick one below.</p>':'')
     +'<form class="goto" id="lgo"><label for="lvol">Go to</label><select id="lvol">'+[['Ante-Nicene and Nicene and Post-Nicene Fathers',LIB.vols.filter(v=>v.c!=='o')],['Other early Christian texts',LIB.vols.filter(v=>v.c==='o')]].filter(g=>g[1].length).map(([lab,vs])=>'<optgroup label="'+esc(lab)+'">'+vs.map(v=>'<option value="'+v.v+'">'+esc(v.c==='o'?v.sn:volName(v.v)+': '+v.n.slice(0,60)+(v.n.length>60?'…':''))+'</option>').join('')+'</optgroup>').join('')+'</select><span class="box"><input id="lpg" placeholder="Page" aria-label="Page" autocomplete="off" style="width:80px"><button type="submit">Go</button></span></form>'
     +SERIES.map(([k,t])=>'<h3>'+t+'</h3><div class="vgrid">'+by[k].map(card).join('')+'</div>').join('')

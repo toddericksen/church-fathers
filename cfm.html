@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Come, Follow Me 2027 · Church Fathers Study Index</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%239e3d22%22/%3E%3Cg fill=%22none%22 stroke=%22%23fbf6ee%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 16c5-7 14-7 19 0-5 7-14 7-19 0z%22/%3E%3Cpath d=%22M23 16l5-4.5M23 16l5 4.5%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="What the early Christian writers said about each week’s Come, Follow Me reading in 2027, in their own words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Come, Follow Me, in the shared look (site.css). */
+main{max-width:860px;margin:0 auto;padding:30px max(4vw,18px) 70px}
+.week{background:var(--band);border:1px solid var(--rule);border-radius:6px;padding:16px 20px 20px}
+.week .kick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;letter-spacing:.12em}
+.week h2{font:400 32px/1.2 var(--disp);letter-spacing:.02em;margin:0}
+.week .read{margin:6px 0 14px;font-size:18px;color:var(--ink2)}
+.wnav{display:flex;gap:6px}
+.wnav a,.wnav button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:0 13px;cursor:pointer;font:15px var(--serif);color:var(--ink);letter-spacing:0;text-decoration:none}
+.wnav a:hover{border-color:var(--acc);color:var(--acc)}
+.wnav a[aria-disabled=true]{opacity:.4;pointer-events:none}
+.go{display:flex;flex-wrap:wrap;gap:8px}
+.ext::after{content:"\2197";font-size:.85em;margin-left:5px}
+.toc{list-style:none;margin:22px 0 0;padding:0;columns:2;column-gap:34px;font-size:16px;line-height:1.45}
+.toc li{break-inside:avoid;padding:5px 0}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.sec{margin-top:36px;padding-top:28px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.sec h3{font:400 29px/1.22 var(--disp);letter-spacing:.02em;margin:0}
+.refs{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--mut)}
+.refs a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px;margin:2px 0 0;font-size:15px}
+.more a{display:inline-flex;align-items:center;min-height:34px;color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.more a:hover{color:var(--acc)}
+.q{margin:20px 0 0;padding:0}
+.q+.q{padding-top:20px;border-top:1px solid var(--rule)}
+.q .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
+.q .who b{font:400 18px/1.3 var(--caps);letter-spacing:.08em;color:var(--acc)}
+.q .when{font-size:15px;color:var(--mut)}
+.on{margin-left:auto;font:400 13px/1.55 var(--caps);letter-spacing:.07em;padding:0 10px;border-radius:999px;border:1px solid var(--oline);color:var(--olive);white-space:nowrap}
+.q blockquote{margin:8px 0 0;padding:0;font-size:18.5px;line-height:1.65}
+.q .src{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
+.q .src a{display:inline-block;padding:4px 0}
+details.sched{margin-top:46px;border-top:1px solid var(--rule);padding-top:16px}
+details.sched summary{cursor:pointer;font:400 22px var(--disp);letter-spacing:.03em;min-height:44px;display:flex;align-items:center;gap:10px}
+details.sched summary::before{content:"";width:9px;height:9px;border:solid var(--acc);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none}
+details.sched[open] summary::before{transform:rotate(45deg)}
+details.sched summary::-webkit-details-marker{display:none}
+table.wk{border-collapse:collapse;width:100%;margin-top:10px;font-size:15.5px;line-height:1.45}
+table.wk td{padding:9px 12px 9px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.wk td:first-child{white-space:nowrap;color:var(--mut);width:1%;padding-left:8px}
+table.wk tr.now td{background:var(--band)}
+table.wk a{text-decoration:none}table.wk a:hover{text-decoration:underline}
+table.wk span{color:var(--mut)}
+.small{font-size:15px;line-height:1.6;color:var(--mut)}
+main>footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px}
+@media(max-width:760px){main{padding:18px 16px 50px}.week{padding:14px 16px 18px}.week h2{font-size:26px}.toc{columns:1}.sec h3{font-size:25px}.q blockquote{font-size:17.5px}.on{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c8-11 24-11 32 0-8 11-24 11-32 0z"/><path d="M34 11l8-7M34 11l8 7"/></svg><span>Church Fathers</span></a>
+  <nav class="links" aria-label="Site">
+    <a href="index.html" data-nav="topics">Topics</a><a href="read.html" data-nav="library">Library</a><a href="scripture.html" data-nav="scripture">Scripture</a><a href="#" data-nav="cfm" aria-current="page">Come, Follow Me</a>
+  </nav>
+  <a href="notebooks.html" class="sl" data-nav="saved">Notebooks<span id="msc"></span></a>
+  <form class="gs" id="gform" role="search" action="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search the Fathers" aria-label="Search every passage" enterkeyhint="search"></form>
+</header>
+<section class="band">
+  <div class="bandin">
+    <div class="bt"><p class="kick">The Fathers alongside</p><h1 class="m">Come, Follow Me</h1></div>
+    <p class="bd">Each week’s 2027 reading with what the early Christian writers said about it, in their own words. Comments on the lesson’s own verses come first, then passages on the same theme.</p>
+  </div>
+</section>
+<main>
+  <section class="week" id="week"></section>
+  <div id="secs"></div>
+  <details class="sched" id="sched"><summary>The whole year, week by week</summary><div id="year"></div></details>
+  <footer>
+    <p class="small">A tag such as “John 3:5” means the writer quotes or comments on that verse. A quotation with no tag is on the same theme. Quotations are word for word from the public-domain translations in the Library, with the printed references left out.</p>
+    <p class="small">This is an independent study aid. It isn’t published or endorsed by The Church of Jesus Christ of Latter-day Saints. The topic names here are ours; each links to its section of the lesson at ChurchofJesusChrist.org.</p>
+  </footer>
+</main>
+<script src="site.js"></script>
+<script src="refs.js"></script>
+<script src="cfm/2027.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),I=CFM.index,Q=CFM.quotes,L=I.lessons;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const enc=b=>b.replace(/ /g,'_'),lab=CFRefs.label;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T12:00:00');
+const range=l=>{const a=day(l.start),z=day(l.end),m=d=>d.toLocaleDateString('en-US',{month:'short'});return m(a)+' '+a.getDate()+' – '+(m(a)===m(z)?'':m(z)+' ')+z.getDate()};
+const now=(()=>{const t=iso(new Date());let k=0;L.forEach((l,i)=>{if(l.start<=t)k=i});return k})();
+const inYear=iso(new Date())>=L[0].start&&iso(new Date())<=L[L.length-1].end;
+const lesson=(l,a)=>I.url+'/'+l.id+'?lang=eng'+(a?'&id='+a+'#'+a:'');
+const parts=s=>s.verses.length?s.verses.map(v=>[s.book,s.chapter,v[0],v[1]]):[[s.book,s.chapter,0,0]];
+const church=(t,p)=>'<a href="'+CFRefs.churchUrl(p[0],p[1],p[2],p[3])+'" target="_blank" rel="noopener">'+esc(t)+'</a>';
+// "Luke 1:5–25, 57–80; Matthew 2": each range links to its verses in the scriptures online
+function refs(s){let last='';return s.scriptures.map(x=>{const one=CFRefs.books[x.book]&&CFRefs.books[x.book].nch===1;
+  return parts(x).map((p,i)=>church(i?(p[2]+(p[3]!==p[2]?'–'+p[3]:'')):lab(p[0],p[1],p[2],p[3]),p)).join(', ')}).join('; ')}
+const look=p=>'scripture.html#'+enc(p[0])+'/'+p[1]+(p[2]?'/'+p[2]+(p[3]!==p[2]?'-'+p[3]:''):'');
+function quote(q){const o=q.on;
+  return '<figure class="q"><figcaption class="who"><b>'+esc(q.writer)+'</b><span class="when">about AD '+q.year+(q.authorship?' · authorship '+(q.authorship==='disputed'?'disputed':'uncertain'):'')+'</span>'+(o?'<span class="on">'+esc(lab(o[0],o[1],o[2],o[3]))+'</span>':'')+'</figcaption>'
+    +'<blockquote>'+esc(q.text)+'</blockquote>'
+    +'<p class="src">'+esc(q.work)+(q.page?', p. '+esc(q.page):'')+' · <a href="read.html#'+q.vol+'/s'+q.sec+'/l'+q.line+'">Read it in the Library</a></p></figure>'}
+function render(i,sec){const l=L[i],is=inYear&&i===now;
+  document.title=l.title+' · Come, Follow Me 2027 · Church Fathers Study Index';
+  const nav=(k,t,a)=>'<a href="#'+(L[k]?L[k].id:'')+'" aria-label="'+a+'"'+(L[k]?'':' aria-disabled="true" tabindex="-1"')+'>'+t+'</a>';
+  $('week').innerHTML='<p class="kick"><span>'+(is?'This week · ':'')+range(l)+'</span><span class="wnav">'+nav(i-1,'‹','Previous week')+(is||!inYear?'':'<a href="#'+L[now].id+'">This week</a>')+nav(i+1,'›','Next week')+'</span></p>'
+    +'<h2>'+esc(l.title)+'</h2><p class="read">'+esc(l.reading)+'</p>'
+    +'<div class="go"><a class="pill solid ext" href="'+lesson(l)+'" target="_blank" rel="noopener">Open the lesson</a></div>'
+    +'<ul class="toc">'+l.sections.map(s=>'<li><a href="#'+s.id.replace('.','/')+'">'+esc(s.topic)+'</a></li>').join('')+'</ul>';
+  $('secs').innerHTML=l.sections.map(s=>'<section class="sec" id="s'+s.id.replace('.','-')+'"><h3>'+esc(s.topic)+'</h3><p class="refs">'+refs(s)+'</p>'
+    +'<p class="more"><a class="ext" href="'+lesson(l,s.anchor)+'" target="_blank" rel="noopener">This part of the lesson</a><a href="'+look(parts(s.scriptures[0])[0])+'">More from the Fathers on '+esc(lab.apply(null,parts(s.scriptures[0])[0]))+'</a></p>'
+    +(Q[s.id]||[]).map(quote).join('')+'</section>').join('');
+  $('year').innerHTML='<table class="wk">'+L.map((w,k)=>'<tr'+(k===i?' class="now"':'')+'><td>'+range(w)+'</td><td><a href="#'+w.id+'">'+esc(w.title)+'</a><br><span>'+esc(w.reading)+'</span></td></tr>').join('')+'</table>';
+  if(sec!=null){const e=$('s'+l.id+'-'+sec);if(e)e.scrollIntoView({block:'start'})}}
+let first=true;
+function route(){const m=/^(\d\d)(?:\/(\d+))?$/.exec(location.hash.slice(1));let i=m?L.findIndex(l=>l.id===m[1]):-1;if(i<0)i=now;
+  render(i,m&&m[2]);if(!first&&!(m&&m[2])){$('sched').open=false;window.scrollTo(0,Math.max(0,$('week').getBoundingClientRect().top+scrollY-16))}first=false}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
